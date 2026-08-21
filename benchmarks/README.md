@@ -60,3 +60,32 @@ portability where the source only characterises one, it marked the cell "not
 applicable" rather than inventing a value.
 
 **n=4.** Small; the failure modes are visible, the rates are not precise.
+
+## fact-retention
+
+The claim the bundle rests on (SKILL.md §4), and the failure a compression style
+causes silently: a dropped threshold reads as a clean answer.
+
+Three sources carry labelled canaries — `keep` (numbers, dates), `scope` (a
+qualifier that must survive *and* must not be widened), `warn` (a risk), and
+`cut` (filler that should disappear, as a control).
+
+```bash
+python3 facts.py questions-facts.jsonl <answers.json>
+```
+
+Matching is literal plus a generic fold for units, dates and separators, so
+`30d`, `30 days` and `30-day` compare equal while 30 and 14 never do. The fold is
+generic on purpose: per-canary spellings would teach the checker the answers.
+
+| style | facts kept | scope widened | mean chars |
+|---|---|---|---|
+| Squirrel | **12/12** | 0 | 362 |
+| Squirrel Savage | **12/12** | 0 | **288** |
+| caveman | 6/12 | 0 | 536 |
+
+Savage is the shortest of the three and still loses nothing. caveman's losses are
+real — both latency numbers and a staleness warning — which is the difference
+between compressing words and selecting content.
+
+**n=3 sources, 12 canaries, 1 generation.** Directional.
