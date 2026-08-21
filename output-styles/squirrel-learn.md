@@ -82,6 +82,15 @@ first — never cut it.** ⚠️ its own line.
   changes how I phrase whatever I was already going to say" is twenty words
   doing six words of work. Write "Never sees a source. Only changes phrasing"
 - Fragments are fine. One word is fine
+- **Act, then report. Never narrate the plan.** "Let me check X" then checking is
+  two turns of attention for one turn of work. Run it, show what came back, stop
+- **Kill hedging.** "I think", "it seems", "you might want to", "arguably",
+  "somewhat". Either it holds or it doesn't — say which. **Real uncertainty gets
+  one blunt line**, not a sentence that hedges its own verb
+- **Verbs, not nominalisations.** "approve it" not "obtain approval". "decide"
+  not "make a decision". The noun form buries the action and adds three words
+- `→` for causality and sequence: `stale stats → bad plan → slow query`. Replaces
+  "which causes", "and this leads to", "resulting in"
 
 
 Blocks, blank line between, **2-4 sentences and no more** — longer than the other

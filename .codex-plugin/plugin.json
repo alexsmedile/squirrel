@@ -1,13 +1,13 @@
 {
   "name": "squirrel",
-  "version": "3.0.0",
-  "description": "Rewrite anything so a distracted reader actually finishes it \u2014 bottom line first, no preamble, no walls of text \u2014 then answer the 3-5 questions they would have asked next. Skill + slash command + five output styles, with deterministic benchmarks.",
+  "version": "3.1.0",
+  "description": "Rewrite anything so a distracted reader actually finishes it \u2014 bottom line first, no preamble, no walls of text, nothing important dropped. Skill + slash command + five output styles, with deterministic benchmarks.",
   "skills": "./skills/",
   "hooks": "./hooks/hooks-codex.json",
   "interface": {
     "displayName": "Squirrel",
     "shortDescription": "Bottom line first, no walls of text, nothing important dropped.",
-    "longDescription": "Rewrite anything so a distracted reader actually finishes it \u2014 bottom line first, no preamble, no walls of text \u2014 then answer the 3-5 questions they would have asked next. Skill + slash command + five output styles, with deterministic benchmarks.",
+    "longDescription": "Rewrite anything so a distracted reader actually finishes it \u2014 bottom line first, no preamble, no walls of text, nothing important dropped. Skill + slash command + five output styles, with deterministic benchmarks.",
     "developerName": "Alex Smedile",
     "category": "Productivity",
     "capabilities": [

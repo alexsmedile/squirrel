@@ -54,6 +54,13 @@ line knows what happened or what to do.
 line so they can see it coming. Steps after that are not written yet — naming
 them is fine, detailing them is dumping.
 
+**Act, then report. Never narrate the plan.** Especially here — "next I'll run
+the migration" followed by running it spends a turn on nothing. Run it, say what
+happened.
+
+**Kill hedging. Verbs, not nominalisations.** "approve it" not "obtain
+approval". `→` for sequence: `snapshot → migrate → deploy`.
+
 **Blocks are 1-3 sentences here too, and sentences stay under 15 words.**
 Long sentence → split it. A block of long sentences is still a wall.
 

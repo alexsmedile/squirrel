@@ -2,6 +2,21 @@
 
 ## [Unreleased]
 
+### Changed
+
+- **Anticipation is off by default.** It was written "3-5 questions" first with
+  exceptions after, so it fired on nearly every turn and the filter had to argue
+  it down. Now silent unless the reply compressed a source, requires an action,
+  is a decision, or hides an expensive dependency — with an explicit silent list
+  for conversation, deliverables, and simple factual answers. Max 3, under 12
+  words each, separated by a horizontal rule
+- Four rules borrowed from `caveman`, which does this job in 216 tokens: **act
+  then report, never narrate the plan**; kill hedging; verbs over
+  nominalisations; `→` for causality. Abbreviation deliberately not taken — it
+  saves two words and costs clarity, and Savage already carries it where it fits
+- The sentence cap is now the headline rule in core Squirrel rather than one
+  bullet among many; adding the four rules above had diluted it
+
 ### Fixed
 
 - **The styles constrained block length but never sentence length.** "Blocks are

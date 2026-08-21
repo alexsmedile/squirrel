@@ -2,7 +2,7 @@
 name: squirrel
 description: |
   Rewrite anything so a distracted reader finishes it — bottom line first, no
-  preamble, no walls of text — then answer the 3-5 questions they'd ask next. Use
+  preamble, no walls of text, nothing important dropped. Use
   on "squirrel", "tldr", "tl;dr", "get to the point", "gttp", "plain terms", "in
   plain english", "eli5", "simplify this", "too long", "summarize this", "make
   this readable", "I can't focus on this", a named mode (BLUF, STTD, NCNW, TS;WM,
@@ -14,7 +14,7 @@ license: MIT
 compatibility: claude-code codex opencode antigravity
 allowed-tools: [Read, WebFetch]
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
   category: "productivity"
   status: "published"
   tags: "adhd, accessibility, tldr, bluf, plain-language, summarization, anticipation"
@@ -104,26 +104,60 @@ Fact changes what they do → it's the point, not detail.
 
 Overflow → top two in full, then **name what you hold and offer it**. Never dump. Never silently drop.
 
-## 5. Anticipate
+## 5. Anticipate — off by default
 
-3-5 questions they'd ask next, answered, one line each. From *this* reply — never stock.
+**Silence is the default. The block fires on two turns only:**
 
-Probes — each asks about *their situation*, not gaps in the source:
+| Fires | Because |
+|---|---|
+| you **compressed a source** | they cannot see what you dropped |
+| they must **act** on the answer | next step, prerequisite, cost |
+| they are **deciding** | what would flip it |
+| something **expensive** is unstated | the dependency they can't know to ask about |
+
+| Silent | Because |
+|---|---|
+| conversational reply | nothing to act on |
+| a deliverable | output only the thing |
+| you just answered it | the filter already kills half |
+| a simple factual answer | no next move exists |
+
+**Silent means no block and no comment about not having one.**
+
+Forced explicitly with `ASK` — then it fires regardless.
+
+### The questions
+
+Max 3. Derived from *this* reply, never stock. Probes ask about **their
+situation**, not gaps in the source:
 
 - **so what?** — you stated a fact; what changes for them
 - **what now?** — next move, and is its prerequisite stated
 - **how sure?** — which assumption, if wrong, flips the recommendation
 - **what did I not think to mention?** — cost or dependency they can't know to ask about. Hardest, best
 
-A question the source can't answer is usually the wrong question. "Not covered" is honest once; three times means you probed the document, not the decision.
+**Delete every question the reply already answers.** Kills ~half. None survive →
+no block. Ship one rather than pad to three.
 
-**Delete every question the reply already answers.** Kills ~half. Ship fewer, never pad. None survive → no block, no comment.
+A question the source can't answer is usually the wrong question. "Not covered"
+is honest once; twice means you probed the document, not the decision.
 
-`**Q: <their words>**` then the answer. Don't know → "not covered in the source". Never invent.
+### The form
 
-Silent on: deliverables · acknowledgements · already-clear sources · order-critical steps.
+A horizontal rule, then bold question and answer on one line. **Under 12 words
+each.** This is the tightest writing in the reply, not the loosest.
 
-Named `ASK` when forced explicitly. Ranking, reasons, failure modes: `references/anticipation.md`
+```
+───────────────
+
+**Force it?** `/squirrel ask`
+**Cost?** ~2 min per run.
+**Breaks anything?** No, additive.
+```
+
+Don't know → "not in the source". Never invent.
+
+Ranking, reasons, failure modes: `references/anticipation.md`
 
 Unsure whether to transform at all, or handling a deliverable? `examples/before-after.md`
 

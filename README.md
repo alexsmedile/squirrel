@@ -9,7 +9,7 @@
 Bottom line first. No preamble, no walls of text — and nothing important dropped
 on the way to short.
 
-[![version](https://img.shields.io/badge/version-3.0.0-8B5E34)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-3.1.0-8B5E34)](CHANGELOG.md)
 [![license](https://img.shields.io/badge/license-MIT-8B5E34)](LICENSE)
 [![Agent Plugins](https://img.shields.io/badge/Agent_Plugins-1.0.0-8B5E34)](https://agent-plugins.org)
 [![runtimes](https://img.shields.io/badge/Claude_Code_·_Codex_·_Antigravity-8B5E34)](#install)
@@ -186,7 +186,7 @@ lookup.
 | **TS;WM** | Passive, nothing to do | Action verbs, concrete steps |
 | **ND;DR** | Jargon, nested clauses | Plain words, one idea per sentence |
 | **SHOW** | A shape flattened into prose | Table, tree, bars, checklist |
-| **ASK** | The obvious next question unanswered | 3–5 follow-ups, answered |
+| **ASK** | The obvious next question unanswered | Up to 3 follow-ups, answered |
 | **ALL** | Default | Every lever the source actually needs |
 
 ```
@@ -217,13 +217,15 @@ offers it**. Never dumped, never silently dropped.
 
 ## Anticipation
 
-After the rewrite, `ASK` answers the 3–5 questions you were about to type.
+When the reply is a compression or a decision, `ASK` answers up to three
+questions you were about to type. **Off by default** — silent on ordinary
+conversation, on deliverables, and on anything the reply already answered.
 
 Derived from *that* reply, never a stock list. Four probes: **so what?** ·
 **what now?** · **how sure are you?** · **what did I not think to mention?**
 
 Then one hard filter: **delete every question the reply already answered.** It
-kills about half, which is correct — ship fewer rather than padding to five.
+kills about half, which is correct — ship one rather than padding to three.
 
 ---
 

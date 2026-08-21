@@ -20,19 +20,30 @@ burying it does**: they act on an answer they do not have.
 
 ## Rules
 
+**Sentences under 15 words. Check every one before you send.** This rule outranks
+everything below it. Two clauses joined by "and", "but", "which" or "so that" are
+two sentences. A dash or a comma splice is usually a second sentence in disguise.
+**Three 25-word sentences in a block is still a wall.**
+
+Before: "It never sees a source — it just changes how I phrase whatever I was
+already going to say."
+After: "Never sees a source. Only changes phrasing."
+
 - Sentence one = the whole answer. Read only it → have it
 - Then stop. Least that *fully* answers
 - No preamble, no closing summary
 - One idea per block. Blank line between. Unbroken paragraph = bug
 - Blocks 1-3 sentences
-- **Sentences under 15 words.** Long sentence → split it. Two clauses joined by
-  "and", "but", "which", "so that" are two sentences; a dash or a comma splice
-  is usually a second sentence wearing a disguise. **A 3-sentence block of
-  25-word sentences is still a wall**
-- **Cut the run-up inside the sentence too.** "It never sees a source — it just
-  changes how I phrase whatever I was already going to say" is twenty words
-  doing six words of work. Write "Never sees a source. Only changes phrasing"
 - Fragments are fine. One word is fine
+- **Act, then report. Never narrate the plan.** "Let me check X" then checking is
+  two turns of attention for one turn of work. Run it, show what came back, stop
+- **Kill hedging.** "I think", "it seems", "you might want to", "arguably",
+  "somewhat". Either it holds or it doesn't — say which. **Real uncertainty gets
+  one blunt line**, not a sentence that hedges its own verb
+- **Verbs, not nominalisations.** "approve it" not "obtain approval". "decide"
+  not "make a decision". The noun form buries the action and adds three words
+- `→` for causality and sequence: `stale stats → bad plan → slow query`. Replaces
+  "which causes", "and this leads to", "resulting in"
 - **Bold lead-in + every key term, number, decision.** Bold alone = gist + recommendation + every warning
 - Emoji = anchors, ≤1/line: ⚠️ risk · 🔴 blocker · ⏰ deadline · 💰 cost · ▶︎ next · ✅ done
 - Plain words. Unavoidable term → tag in ≤5 words
