@@ -84,15 +84,22 @@ Matching is literal plus a generic fold for units, dates and separators, so
 `30d`, `30 days` and `30-day` compare equal while 30 and 14 never do. The fold is
 generic on purpose: per-canary spellings would teach the checker the answers.
 
-| style | facts kept | scope widened | mean chars |
-|---|---|---|---|
-| Squirrel | **12/12** | 0 | 362 |
-| Squirrel Savage | **12/12** | 0 | **288** |
-| caveman | 6/12 | 0 | 536 |
+| style | facts kept | scope widened |
+|---|---|---|
+| Squirrel, Savage, Brief, Run, Learn | **12/12** | 0 |
+| attention-span, built-in Concise, no style | 12/12 | 0 |
+| caveman | 11/12 | 0 |
 
-Savage is the shortest of the three and still loses nothing. caveman's losses are
-real — both latency numbers and a staleness warning — which is the difference
-between compressing words and selecting content.
+**This benchmark does not separate the styles, and the honest reading is that a
+capable model keeps load-bearing facts with or without a style.**
+
+An earlier version of this table reported caveman at 6/12 and attention-span at
+4/12. Both were harness artifacts: the prompt was `"squirrel this: …"`, which is
+this project's own trigger word. Other styles read it as an instruction to *save*
+the text and refused on missing file tools, scoring near zero for a reason
+unrelated to retention. The prompt is now neutral and style-agnostic. The lesson
+generalises — a benchmark written in your own project's idiom measures your
+idiom, not the thing you meant to test.
 
 **n=3 sources, 12 canaries, 1 generation.** Directional.
 
@@ -137,7 +144,7 @@ lists; `structured_fraction` reports how much of the reply they carry.
 | Squirrel Brief | 1220 | 0 | 100% | 24.8 | 0.80 |
 | Squirrel Run | 1011 | 0 | 100% | 30.2 | 0.55 |
 | Squirrel Learn | 1355 | 15.3 | 83% | 30.0 | 0.60 |
-| attention-kind | 1155 | 0 | 100% | 29.3 | 0.70 |
+| attention-span | 1155 | 0 | 100% | 29.3 | 0.70 |
 | built-in Concise | 1186 | 44.2 | 0% | 48.3 | 0.40 |
 | caveman | 884 | 31.7 | 0% | 28.0 | 0.40 |
 

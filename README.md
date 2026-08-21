@@ -49,7 +49,10 @@ ln -s "$PWD/output-styles"/squirrel*.md ~/.claude/output-styles/
 
 ```
 squirrel/
-├── .claude-plugin/plugin.json
+├── plugin.json         Agent Plugins manifest (portable core)
+├── .claude-plugin/     plugin.json · marketplace.json
+├── .codex-plugin/      plugin.json
+├── .agents/plugins/    marketplace.json (Codex)
 ├── commands/           squirrel.md
 ├── output-styles/
 │   ├── squirrel.md              # answer — the default
@@ -57,11 +60,13 @@ squirrel/
 │   ├── squirrel-savage.md       # maximum density — cuts topics, not just words
 │   ├── squirrel-run.md          # execute — one step at a time, state anchored
 │   └── squirrel-learn.md        # learn — model first, detail hung on it
+├── benchmarks/         deterministic checks — shape, facts, visual-fit
+├── hooks/              hooks.json (Claude) · hooks-codex.json (Codex)
+├── scripts/hooks/      pre-commit — version drift guard
 └── skills/squirrel/
     ├── SKILL.md
     ├── references/
-    │   ├── modes.md             # BLUF / STTD / NCNW / TS;WM / ND;DR / SHOW contracts
-    │   ├── format-guide.md      # emoji anchors, tables, length targets
+    │   ├── modes.md             # BLUF / STTD / NCNW / TS;WM / ND;DR / SHOW / ASK
     │   └── anticipation.md      # deriving the questions, and the hard filter
     └── examples/before-after.md
 ```
@@ -142,15 +147,42 @@ mode now (`/squirrel ask`), not a style, so it works on top of any of these.
 
 Deterministic, no LLM judge. Method and results in [`benchmarks/`](benchmarks/).
 
-| | Squirrel | attention-kind | built-in Concise | caveman |
-|---|---|---|---|---|
-| chars vs unstyled | **−20%** | −13% | −11% | −33% |
-| words to the point | **0** | 0 | 44.2 | 31.7 |
-| answer in first line | **100%** | 100% | 0% | 0% |
-| longest wall (words) | **11.3** | 29.3 | 47 | 28.3 |
-| load-bearing facts kept | **12/12** | — | — | 6/12 |
+| | no style | caveman | built-in Concise | attention-span | **Squirrel** |
+|---|---|---|---|---|---|
+| words before the point | 63.3 | 31.7 | 44.2 | 0 | **0** |
+| answer in the first line | 0% | 0% | 0% | 100% | **100%** |
+| longest prose wall | 48.3 | 28.0 | 48.3 | 29.3 | **12.3** |
+| chars vs unstyled | — | **−30%** | −6% | −8% | −15% |
+| load-bearing facts kept | 12/12 | 11/12 | 12/12 | 12/12 | **12/12** |
 
-Small n throughout (6-24 questions, one generation). Directional, not
+caveman compresses hardest and still loses the reader: 31.7 words before the
+point, and the answer is never in the first line. The built-in Concise style
+removes narration without front-loading — 44 words to the point, 0% answer-first,
+indistinguishable from no style on shape. attention-span front-loads as well as
+Squirrel; the margin is block discipline, 12.3 against 29.3.
+
+**Fact retention barely separates these** — every style keeps 12 of 12, caveman
+drops one.
+
+Across the five Squirrel styles:
+
+| style | chars | words to point | answer first | prose wall |
+|---|---|---|---|---|
+| Squirrel | 1067 | 0 | 100% | **12.3** |
+| Squirrel Savage | 1062 | 0 | 100% | 17.0 |
+| Squirrel Brief | 1220 | 0 | 100% | 24.8 |
+| Squirrel Run | 1011 | 0 | 100% | 30.2 |
+| Squirrel Learn | 1355 | 15.3 | 83% | 30.0 |
+
+Learn is longer by design — it is the one style where a model plus an example
+beats a shorter answer — and it falls back to a plain answer when the turn is
+not a learning turn. Run is the loosest of the five and the one to watch.
+
+**A markdown table is not a wall.** `prose_wall_words` excludes tables, fenced
+code and lists; an earlier metric counted them as unbroken prose and so
+penalised the structure the styles exist to produce.
+
+Small n throughout (3-24 questions, one generation). Directional, not
 publication numbers — every figure is reproducible from this repo.
 
 ## Credits

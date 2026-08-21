@@ -1,5 +1,50 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- **The fact-retention benchmark was measuring its own prompt.** It asked each
+  style to `"squirrel this: …"` — this project's trigger word — which other
+  styles read as an instruction to *save* the text. They refused on missing file
+  tools and scored near zero for a reason unrelated to retention. caveman was
+  reported at 6/12 and attention-span at 4/12; with a neutral, style-agnostic
+  prompt both keep 11/12 and 12/12. The published comparison overstated
+  Squirrel's advantage and has been corrected everywhere it appeared
+- Squirrel Savage was reported as the least scannable style on a 34.5-word wall.
+  It was a measurement artifact: the metric counted a markdown table as one
+  unbroken anchor-free paragraph, penalising exactly the structure the visual
+  rule produces. Savage's real prose wall is 17.0, second best of the five
+- Squirrel Run narrated where the other styles structure. Its no-run fallback
+  said "bold-led blocks" without carrying the block rules — the same gap Brief
+  had. Prose wall 41.0 → 30.2, chars 1246 → 1011, facts still 12/12
+- `benchmarks/facts.py` no longer reports a scope widening when the forbidden
+  phrase sits in a clause describing the prior state; "used to be 30 days, all
+  orders" correctly describes the old rule
+- `.agents/plugins/` held a copy of the Claude manifest under the wrong
+  filename. Codex reads `marketplace.json` with its own schema, so the entry
+  would never have resolved
+- `.claude-plugin/marketplace.json` was missing, leaving `/plugin marketplace
+  add` nothing to read; the root `plugin.json` lacked `$schema`, so it did not
+  identify as an Agent Plugins manifest; `.codex-plugin/plugin.json` lacked the
+  required `skills` path
+
+### Added
+
+- `benchmarks/shape.py` — table-aware shape metrics. `prose_wall_words` excludes
+  tables, fenced code and lists; `structured_fraction` reports what they carry
+- `scripts/hooks/pre-commit` — git-guard, blocking a commit when the version
+  strings in the manifests and `SKILL.md` disagree. Activate in a fresh clone
+  with `git config core.hooksPath scripts/hooks`
+- `hooks/hooks.json` and `hooks/hooks-codex.json` per the plugin spec
+- README install section for Claude Code, Codex, Antigravity and `npx skills`,
+  noting that the five output styles are a Claude Code surface and do not travel
+  with the plugin standard
+
+Install verified against real runtimes rather than by inspection: `agy plugin
+validate` processes 1 skill and 1 command, `claude --plugin-dir .` sees the
+skill, and `codex plugin marketplace add` registers it.
+
 ## 3.0.0 — 2026-08-21
 
 Five styles, one per thing the reader is doing, and the first deterministic
@@ -34,8 +79,13 @@ Fixed by measurement:
 - **Run buried its line-one outcome** under orientation prose. 0% → 100% answer-first
 - **Learn taught how-to questions nobody asked to understand.** +48% → +2% chars
 
-Squirrel now leads every measured axis except raw compression, which caveman
-wins by dropping half the load-bearing facts (6/12 against Squirrel's 12/12).
+Squirrel leads on shape — 0 words to the point, 100% answer-first, and a 12.3-word
+longest prose wall against attention-span's 29.3 — while caveman wins raw
+compression at 30% shorter and never front-loads.
+
+*Corrected after release:* this entry originally claimed caveman kept only 6 of
+12 load-bearing facts. That was a harness artifact, not a finding — see the
+Unreleased entry.
 
 **Also:** `/tldr` and `/gttp` command aliases removed (both remain skill trigger
 words); the bundle is a git repo; style openings rewritten in the project's own
