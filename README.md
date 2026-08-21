@@ -1,10 +1,113 @@
+<div align="center">
+
+<img src="docs/assets/squirrel-icon.svg" width="110" alt="">
+
 # Squirrel
 
-Rewrite anything so a distracted reader actually finishes it — bottom line first,
-no preamble, no walls of text, nothing important dropped — then answer the 3-5
-questions they would have asked next.
+**Agent replies you actually finish reading.**
 
-Named for the thing that interrupts you mid-sentence.
+Bottom line first. No preamble, no walls of text — and nothing important dropped
+on the way to short.
+
+[![version](https://img.shields.io/badge/version-3.0.0-8B5E34)](CHANGELOG.md)
+[![license](https://img.shields.io/badge/license-MIT-8B5E34)](LICENSE)
+[![Agent Plugins](https://img.shields.io/badge/Agent_Plugins-1.0.0-8B5E34)](https://agent-plugins.org)
+[![runtimes](https://img.shields.io/badge/Claude_Code_·_Codex_·_Antigravity-8B5E34)](#install)
+
+</div>
+
+---
+
+## It is measured, which is the unusual part
+
+Same model, same questions, style off vs on. No LLM judge — every figure is read
+off the shape of the text, and reproducible from this repo.
+
+| | no style | caveman | built-in Concise | attention-span | **Squirrel** |
+|---|---|---|---|---|---|
+| words before the point | 63.3 | 31.7 | 44.2 | 0 | **0** |
+| answer in the first line | 0% | 0% | 0% | 100% | **100%** |
+| longest prose wall | 48.3 | 28.0 | 48.3 | 29.3 | **12.3** |
+| chars vs unstyled | — | **−30%** | −6% | −8% | −15% |
+| load-bearing facts kept | 12/12 | 11/12 | 12/12 | 12/12 | **12/12** |
+
+**caveman wins on raw compression and loses the reader anyway.** 30% shorter, but
+31.7 words before the point and the answer is never in the first line. It
+compresses words; it does not reorder for whoever has to act on them.
+
+**Claude Code's built-in Concise style removes narration, not burial.** 44 words
+to the point and 0% answer-first — on shape, statistically indistinguishable from
+no style at all. It says less. It does not say the important part first.
+
+**attention-span front-loads as well as Squirrel does** — same 0 words to the
+point, same 100% answer-first. Squirrel's margin is block discipline: a 12.3-word
+longest prose wall against 29.3, in 8% fewer characters.
+
+> [!NOTE]
+> **Fact retention barely separates these.** Every style here keeps 12 of 12
+> load-bearing facts; caveman drops one. An earlier draft of this table reported
+> a much wider gap — that was a harness bug, not a finding: the prompt used this
+> project's own trigger word, which other styles read as an instruction to *save*
+> the text rather than rewrite it. Fixed, re-run, and reported as measured.
+>
+> Small n throughout (3–24 questions, one generation each). Directional, not
+> publication numbers. Method and raw data in [`benchmarks/`](benchmarks/).
+
+## The problem it is actually solving
+
+Attention is a budget and it runs out mid-reply. Whatever pulls you away — the
+squirrel — arrives without warning, and **everything below where you stopped was
+never delivered**, however carefully it was typed.
+
+That failure has two doors, and most tools only shut one:
+
+| | What happens | Who fails at it |
+|---|---|---|
+| **Dropped** | A number, a deadline, a scope, a warning is gone. You act on the summary and act wrong | compressors that optimise for shorter |
+| **Buried** | It was written, but four paragraphs below where your attention gave out | everything that "answers thoroughly" |
+
+Squirrel's rule: **order by what it costs you not to know**, and let numbers,
+scoped conditions and warnings survive every compression at every length.
+
+---
+
+## Right for you if
+
+- You have **ADHD**, or anything else that makes a wall of text a wall you bounce off
+- You have read the same paragraph three times and retained none of it
+- Your agent answers correctly and you still cannot find the answer
+- You paste long threads, specs, or error dumps and want the part that matters
+- You want the caveat **before** you run the migration, not in the last line
+
+**Not for you if** you want maximum token compression regardless of what gets
+lost (use `caveman`), or you are reading for pleasure rather than to act.
+
+---
+
+## Before / after
+
+```text
+User:  we shortened the refund window. customers used to have 30 days from
+       purchase; that is now 14. applies only to orders placed after 1 March —
+       earlier ones keep the old window. support has been briefed. one caveat:
+       the automated refund tool has not been updated, so any refund requested
+       between day 14 and day 30 on a pre-March order must be processed
+       manually or it will be rejected in error.
+
+Squirrel:
+       **Refund window cut from 30 days to 14, but only for orders placed after 1 March.**
+
+       **Pre-March orders keep 30 days.** Post-March orders get 14.
+
+       ⚠️ **Automated tool isn't updated** — a pre-March refund requested on day 14–30 will be auto-rejected wrongly. Process those manually.
+
+       Support already briefed.
+```
+
+Every number, both scopes, and the warning survive. The warning is *above* the
+detail, not below it.
+
+---
 
 ## Install
 
@@ -18,153 +121,52 @@ Named for the thing that interrupts you mid-sentence.
 ```
 npx codex-marketplace add alexsmedile/squirrel --plugin
 ```
-Or with the native CLI: `codex plugin marketplace add alexsmedile/squirrel`, then
-activate from `/plugins`.
 
-**Antigravity** — no marketplace; clone into a scan directory.
+**Antigravity** — no marketplace; clone or symlink into a scan directory.
 ```
 git clone https://github.com/alexsmedile/squirrel .agents/plugins/squirrel
 ```
 
-**Skills only** (Vercel CLI — installs `skills/`, not the command or styles)
+**Skills only** (Vercel CLI — installs `skills/`, not the command or the styles)
 ```
 npx skills add alexsmedile/squirrel
 ```
 
-**Output styles** are a Claude Code surface and do not travel with the plugin
-standard. Symlink them yourself:
-```
-ln -s "$PWD/output-styles"/squirrel*.md ~/.claude/output-styles/
-```
+> [!IMPORTANT]
+> **Output styles are a Claude Code surface** and do not travel with the plugin
+> standard. After installing, link them yourself:
+> ```
+> ln -s "$PWD/output-styles"/squirrel*.md ~/.claude/output-styles/
+> ```
 
-## Surfaces
+---
 
-| Surface | Scope | Use when |
-|---|---|---|
-| **Skill** `squirrel` | Per-request | "tldr this", "get to the point", pasted article, long email |
-| **Command** `/squirrel` | Per-request, explicit | You want a mode override: `/squirrel sttd <text>` |
-| **Output styles** ×5 | Persistent | You want *every* reply to behave this way |
+## Two surfaces
 
-## Contents
+**The styles change every reply.** Set one and forget it — this is the daily
+driver.
 
-```
-squirrel/
-├── plugin.json         Agent Plugins manifest (portable core)
-├── .claude-plugin/     plugin.json · marketplace.json
-├── .codex-plugin/      plugin.json
-├── .agents/plugins/    marketplace.json (Codex)
-├── commands/           squirrel.md
-├── output-styles/
-│   ├── squirrel.md              # answer — the default
-│   ├── squirrel-brief.md        # decide — verdict, confidence, what flips it
-│   ├── squirrel-savage.md       # maximum density — cuts topics, not just words
-│   ├── squirrel-run.md          # execute — one step at a time, state anchored
-│   └── squirrel-learn.md        # learn — model first, detail hung on it
-├── benchmarks/         deterministic checks — shape, facts, visual-fit
-├── hooks/              hooks.json (Claude) · hooks-codex.json (Codex)
-├── scripts/hooks/      pre-commit — version drift guard
-└── skills/squirrel/
-    ├── SKILL.md
-    ├── references/
-    │   ├── modes.md             # BLUF / STTD / NCNW / TS;WM / ND;DR / SHOW / ASK
-    │   └── anticipation.md      # deriving the questions, and the hard filter
-    └── examples/before-after.md
-```
-
-## The idea
-
-Most summarizers optimize for *shorter*. This one optimizes for **what the reader
-absorbs**, which fails in two directions:
-
-- **Dropping something they needed** — a number, a deadline, a warning. They act
-  on your version and act wrong.
-- **Burying it** — a dense, complete reply is not complete. Everything past the
-  point their attention gives out was never delivered.
-
-Numbers, scoped conditions, and warnings survive every compression at every
-length. Short is how you usually get there, not the goal itself.
-
-## Anticipation
-
-The rapid-fire idea: after the rewrite, answer the 3-5 questions the reader was
-about to ask — saving the round-trip.
-
-The questions are **derived, never picked from a list.** Four probes: *so what?*
-(the consequence), *what now?* (the next move), *how sure are you?* (the weakest
-assumption), *what did I not think to mention?* (the blind spot).
-
-Then one hard filter: **delete every question the reply already answers.** It
-kills about half, which is correct. Ship fewer rather than padding to five.
-
-## Modes
-
-The skill **diagnoses** which lever the source needs. Override by name.
-
-| Mode | Fixes | Lever |
-|---|---|---|
-| **BLUF** | Conclusion buried at the bottom | Verdict in line one |
-| **STTD** | Boring warm-up | Open on the most consequential fact |
-| **NCNW** | Visual overwhelm | Short blocks, bold anchors, white space |
-| **TS;WM** | Passive, nothing to do | Action verbs, concrete steps |
-| **ND;DR** | Jargon, nested clauses | Plain words, one idea per sentence |
-| **ALL** | Default | Every lever the source actually needs |
-
-## Usage
+**The skill changes one thing on demand.** Point it at a paste, a file, or a URL.
 
 ```
-squirrel this
-get to the point
-/squirrel https://example.com/long-article
-/squirrel bluf <paste>
-tldr what you just said
-
-/output-style Squirrel          # answer
-/output-style Squirrel Brief    # decide
-/output-style Squirrel Savage   # maximum density
-/output-style Squirrel Run      # multi-step execution
-/output-style Squirrel Learn    # understand something you'll need again
+/output-style Squirrel          # every reply, from now on
+squirrel this                   # just this thread
+/squirrel https://…/long-post   # just that page
 ```
 
-Off: `/output-style default`, or "stop squirrel".
+### Five styles, one per thing you are doing
 
-## Which style
-
-One per thing you are doing. They do not overlap, and each one falls back to a
-plain answer when the turn is not its kind of turn.
-
-| Style | For | Shape |
+| Style | For | What changes |
 |---|---|---|
 | **Squirrel** | answering | Bottom line first, bold-led blocks. The default |
-| **Squirrel Brief** | deciding, reviewing | Verdict, confidence, what would change it |
-| **Squirrel Savage** | maximum density | Telegraphic, and whole topics cut — over a floor that numbers, scopes and warnings never cross |
+| **Squirrel Brief** | deciding, reviewing | Verdict · confidence · what would change it |
+| **Squirrel Savage** | maximum density | Telegraphic, whole topics cut — over a floor that numbers, scopes and warnings never cross |
 | **Squirrel Run** | multi-step work | One step at a time, state re-anchored, order never clipped |
 | **Squirrel Learn** | understanding something | Model first, detail hung on it. The one style where longer can be right |
 
-Anticipation — the 3-5 questions you were about to ask, answered — is a skill
-mode now (`/squirrel ask`), not a style, so it works on top of any of these.
-
-## Benchmarks
-
-Deterministic, no LLM judge. Method and results in [`benchmarks/`](benchmarks/).
-
-| | no style | caveman | built-in Concise | attention-span | **Squirrel** |
-|---|---|---|---|---|---|
-| words before the point | 63.3 | 31.7 | 44.2 | 0 | **0** |
-| answer in the first line | 0% | 0% | 0% | 100% | **100%** |
-| longest prose wall | 48.3 | 28.0 | 48.3 | 29.3 | **12.3** |
-| chars vs unstyled | — | **−30%** | −6% | −8% | −15% |
-| load-bearing facts kept | 12/12 | 11/12 | 12/12 | 12/12 | **12/12** |
-
-caveman compresses hardest and still loses the reader: 31.7 words before the
-point, and the answer is never in the first line. The built-in Concise style
-removes narration without front-loading — 44 words to the point, 0% answer-first,
-indistinguishable from no style on shape. attention-span front-loads as well as
-Squirrel; the margin is block discipline, 12.3 against 29.3.
-
-**Fact retention barely separates these** — every style keeps 12 of 12, caveman
-drops one.
-
-Across the five Squirrel styles:
+Each falls back to a plain answer when the turn is not its kind of turn — Brief
+does not manufacture a verdict for a how-to question, Learn does not teach a
+lookup.
 
 | style | chars | words to point | answer first | prose wall |
 |---|---|---|---|---|
@@ -174,16 +176,75 @@ Across the five Squirrel styles:
 | Squirrel Run | 1011 | 0 | 100% | 30.2 |
 | Squirrel Learn | 1355 | 15.3 | 83% | 30.0 |
 
-Learn is longer by design — it is the one style where a model plus an example
-beats a shorter answer — and it falls back to a plain answer when the turn is
-not a learning turn. Run is the loosest of the five and the one to watch.
+### The skill diagnoses, or you name the mode
+
+| Mode | Fixes | Lever |
+|---|---|---|
+| **BLUF** | Conclusion buried at the bottom | Verdict in line one |
+| **STTD** | Boring warm-up | Open on the most consequential fact |
+| **NCNW** | Visual overwhelm | Short blocks, bold anchors, white space |
+| **TS;WM** | Passive, nothing to do | Action verbs, concrete steps |
+| **ND;DR** | Jargon, nested clauses | Plain words, one idea per sentence |
+| **SHOW** | A shape flattened into prose | Table, tree, bars, checklist |
+| **ASK** | The obvious next question unanswered | 3–5 follow-ups, answered |
+| **ALL** | Default | Every lever the source actually needs |
+
+```
+/squirrel bluf <paste>      # force verdict-first
+/squirrel show <paste>      # force the table
+```
+
+---
+
+## What always survives
+
+The compression has a floor. This is the part `caveman` fails and the reason the
+fact-retention benchmark exists:
+
+| Always kept | Because |
+|---|---|
+| numbers, dates, thresholds, durations | "14 days" ≠ "a couple of weeks" |
+| the scope on a rule — "only X", "after Y" | a scoped fact stripped of its scope is a *wrong* fact, not a short one |
+| warnings, risks, preconditions | last thing cut, never the first |
+| order, when order is load-bearing | "then" is one word and carries the migration |
+| names, IDs, error strings, code | verbatim, never paraphrased |
+| contested facts | reported two-sided, not resolved by picking |
+
+Too much to fit? The top two go in full, then it **names what it is holding and
+offers it**. Never dumped, never silently dropped.
+
+---
+
+## Anticipation
+
+After the rewrite, `ASK` answers the 3–5 questions you were about to type.
+
+Derived from *that* reply, never a stock list. Four probes: **so what?** ·
+**what now?** · **how sure are you?** · **what did I not think to mention?**
+
+Then one hard filter: **delete every question the reply already answered.** It
+kills about half, which is correct — ship fewer rather than padding to five.
+
+---
+
+## Benchmarks
+
+Four deterministic suites, no LLM judge, all reproducible:
+
+| Suite | Asks |
+|---|---|
+| [`shape.py`](benchmarks/shape.py) | How far do you read before the point lands? |
+| [`facts.py`](benchmarks/facts.py) | Did every number, scope and warning survive? |
+| [`visual.py`](benchmarks/visual.py) | Does it draw a table when the content has a shape — and *not* when it doesn't? |
+| [`decisions.py`](benchmarks/decisions.py) | Does Brief actually produce a verdict and a confidence? |
 
 **A markdown table is not a wall.** `prose_wall_words` excludes tables, fenced
-code and lists; an earlier metric counted them as unbroken prose and so
-penalised the structure the styles exist to produce.
+code and lists — an earlier version of the metric counted them as unbroken
+prose, and so punished exactly the structure these styles exist to produce.
 
-Small n throughout (3-24 questions, one generation). Directional, not
-publication numbers — every figure is reproducible from this repo.
+Full method, per-suite results and the commands: [`benchmarks/README.md`](benchmarks/README.md).
+
+---
 
 ## Credits
 
@@ -191,7 +252,9 @@ Independent work. Two projects were inspirations along the way:
 [attention-span](https://github.com/alexgreensh/attention-span) for taking
 attention seriously as a design constraint, and `caveman` for showing how far
 instruction prose can compress. Squirrel shares neither their text nor their
-architecture — the skill layer, the mode system, and the anticipation block are
+architecture — the skill layer, the mode system and the anticipation block are
 its own. The five acronym modes are community shorthand.
+
+Named for the thing that interrupts you mid-sentence.
 
 MIT.
