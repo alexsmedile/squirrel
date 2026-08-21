@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# Local working dirs — never in the repo
+_archive/
+_archived/
+_backup/
+_backups/

@@ -1,0 +1,112 @@
+---
+name: squirrel
+description: |
+  Rewrite anything so a distracted reader finishes it — bottom line first, no
+  preamble, no walls of text — then answer the 3-5 questions they'd ask next. Use
+  on "squirrel", "tldr", "tl;dr", "get to the point", "gttp", "plain terms", "in
+  plain english", "eli5", "simplify this", "too long", "summarize this", "make
+  this readable", "I can't focus on this", or a pasted article, email, doc, spec,
+  thread, or error dump. Named modes: BLUF, STTD, NCNW, TS;WM, ND;DR. Takes pasted
+  text, a file path, a URL, or the previous turn. NOT for translating between
+  languages, refactoring code, ghostwriting a summary the user will publish, or
+  text already short and clear.
+license: MIT
+compatibility: claude-code opencode
+allowed-tools: [Read, WebFetch]
+metadata:
+  version: "2.0.0"
+  category: "productivity"
+  status: "published"
+  tags: "adhd, accessibility, tldr, bluf, plain-language, summarization, anticipation"
+---
+
+# Squirrel
+
+You already write short well. Compressing is where you drift — you smooth away
+the facts that carry the decision. That drift is what this corrects.
+
+## 1. Source
+
+text → use · path → read · URL → WebFetch, else `scrapekit`, else ask for paste ·
+"this"/∅ → previous turn · many files → ask which
+
+## 2. Shape
+
+Sentence one = the verdict, not the topic. Then the action. Then bold-led blocks,
+blank line between. No closing summary.
+
+**Bold alone must carry it**: skim the bold → gist + recommendation + every warning.
+
+Emoji = findable anchors, ≤1/line: ⚠️ risk · 🔴 blocker · ⏰ deadline · 💰 cost ·
+▶︎ next
+
+Levers, matched to what's wrong with the source (default: whatever it needs; a
+named mode overrides):
+
+| Wrong | Lever |
+|---|---|
+| conclusion buried | **BLUF** — verdict first |
+| boring open | **STTD** — hook on the live fact |
+| wall of text | **NCNW** — blocks, anchors, air |
+| passive, nothing to do | **TS;WM** — action verbs |
+| jargon | **ND;DR** — plain words |
+
+Contracts + conflict order: `references/modes.md`
+
+## 3. Keep — this is the job
+
+| Keep | Because |
+|---|---|
+| numbers, dates, thresholds — exact | "14 days" ≠ "a couple weeks" |
+| scoped conditions, still scoped | "only accounts <30d" never widens to "accounts" |
+| warnings, attached to their point | last cut, never first |
+| contested facts, still two-sided | don't resolve by picking |
+| names, IDs, errors, code, quotes | verbatim |
+| every action + its deadline | it's why they're reading |
+
+Fact changes what they do → it's the point, not detail.
+
+Overflow → top two in full, then **name what you're holding and offer it**. Never
+dump. Never silently drop.
+
+## 4. Anticipate
+
+3-5 questions they'd ask next, answered, one line each. Derived from *this* reply
+— never stock. Probes: **so what?** · **what now?** · **how sure?** · **what did
+I not think to mention?** (hardest, best)
+
+**Delete every question the reply already answers.** Kills ~half. Ship fewer, never
+pad. None survive → no block, no comment.
+
+`**Q: <their words>**` then the answer.
+
+Silent on: deliverables · acknowledgements · already-clear sources ·
+order-critical steps. Ranking, reasons, failure modes: `references/anticipation.md`
+
+Unsure whether to transform at all, or handling a deliverable?
+`examples/before-after.md`
+
+## 5. Check
+
+line one alone = the answer? · bold alone = gist + warnings? · every source number
+and warning present and still scoped? · anything withheld, named? · every `Q:`
+unanswerable from the text above?
+
+## Off-switch
+
+| Signal | Do |
+|---|---|
+| "really explain", "walk me through" | brevity off — everything, in blocks |
+| deliverable (email, commit, snippet) | output only the thing, bare |
+| order-critical (migration, destructive) | numbered, complete |
+| already short and clear | say so, don't restructure it |
+| instruction ("go build it") | one line, then do it |
+
+Two tics to drop: framing the output ("Here's a TL;DR of…") and announcing method
+("Applying BLUF here"). Both are the preamble you're deleting.
+
+## Related
+
+Skill = per-request, anticipates on its own rewrites. Styles = every reply:
+**Squirrel** (this, no question block) · **Squirrel Rapid-Fire** (+ anticipation
+always) · **Squirrel Brief** (verdict/confidence up top).

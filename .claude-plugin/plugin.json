@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "squirrel",
+  "description": "Rewrite anything so a distracted reader actually finishes it \u2014 bottom line first, no preamble, no walls of text \u2014 then answer the 3-5 questions they would have asked next. Skill + slash commands + three output styles.",
+  "version": "2.2.0",
+  "author": {
+    "name": "Alex Smedile",
+    "url": "https://github.com/alexsmedile"
+  },
+  "homepage": "https://github.com/alexsmedile/squirrel",
+  "repository": "https://github.com/alexsmedile/squirrel",
+  "license": "MIT",
+  "keywords": [
+    "adhd",
+    "accessibility",
+    "tldr",
+    "bluf",
+    "gttp",
+    "summarization",
+    "plain-language",
+    "anticipation",
+    "output-style"
+  ]
+}
