@@ -6,6 +6,37 @@ questions they would have asked next.
 
 Named for the thing that interrupts you mid-sentence.
 
+## Install
+
+**Claude Code**
+```
+/plugin marketplace add alexsmedile/squirrel
+/plugin install squirrel@squirrel
+```
+
+**Codex**
+```
+npx codex-marketplace add alexsmedile/squirrel --plugin
+```
+Or with the native CLI: `codex plugin marketplace add alexsmedile/squirrel`, then
+activate from `/plugins`.
+
+**Antigravity** — no marketplace; clone into a scan directory.
+```
+git clone https://github.com/alexsmedile/squirrel .agents/plugins/squirrel
+```
+
+**Skills only** (Vercel CLI — installs `skills/`, not the command or styles)
+```
+npx skills add alexsmedile/squirrel
+```
+
+**Output styles** are a Claude Code surface and do not travel with the plugin
+standard. Symlink them yourself:
+```
+ln -s "$PWD/output-styles"/squirrel*.md ~/.claude/output-styles/
+```
+
 ## Surfaces
 
 | Surface | Scope | Use when |
@@ -121,11 +152,6 @@ Deterministic, no LLM judge. Method and results in [`benchmarks/`](benchmarks/).
 
 Small n throughout (6-24 questions, one generation). Directional, not
 publication numbers — every figure is reproducible from this repo.
-
-## Not deployed
-
-Source-of-truth only. Nothing symlinked or installed. To activate, choose your
-install method (`apm`, `skizl sym`, manual `ln -s`, plugin marketplace).
 
 ## Credits
 

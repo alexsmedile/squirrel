@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# git-guard — block a commit when version strings disagree.
+# Activate in a fresh clone: git config core.hooksPath scripts/hooks
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+read_json() { python3 -c "import json,sys;print(json.load(open('$1')).get('$2',''))" 2>/dev/null; }
+
+declare -a NAMES=() VERS=()
+for f in plugin.json .claude-plugin/plugin.json .codex-plugin/plugin.json; do
+  [ -f "$f" ] || continue
+  NAMES+=("$f"); VERS+=("$(read_json "$f" version)")
+done
+if [ -f .claude-plugin/marketplace.json ]; then
+  NAMES+=(".claude-plugin/marketplace.json")
+  VERS+=("$(grep -Eom1 '[0-9]+\.[0-9]+\.[0-9]+' skills/squirrel/SKILL.md)")
+fi
+
+REF="${VERS[0]}"; BAD=0
+for i in "${!VERS[@]}"; do
+  if [ "${VERS[$i]}" != "$REF" ]; then
+    echo "version drift: ${NAMES[$i]} = ${VERS[$i]} (expected $REF)" >&2; BAD=1
+  fi
+done
+[ "$BAD" -eq 0 ] || { echo "git-guard: versions disagree, commit blocked." >&2; exit 1; }
+[ "${1:-}" = "--check" ] && echo "git-guard: all version strings agree ($REF)"
+exit 0

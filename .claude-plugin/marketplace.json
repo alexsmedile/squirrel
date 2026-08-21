@@ -1,0 +1,37 @@
+{
+  "name": "squirrel",
+  "owner": {
+    "name": "Alex Smedile"
+  },
+  "metadata": {
+    "description": "Rewrite anything so a distracted reader actually finishes it \u2014 bottom line first, no preamble, no walls of text \u2014 then answer the 3-5 questions they would have asked next. Skill + slash command + five output styles, with deterministic benchmarks.",
+    "version": "3.0.0"
+  },
+  "plugins": [
+    {
+      "name": "squirrel",
+      "source": "./",
+      "description": "Rewrite anything so a distracted reader actually finishes it \u2014 bottom line first, no preamble, no walls of text \u2014 then answer the 3-5 questions they would have asked next. Skill + slash command + five output styles, with deterministic benchmarks.",
+      "version": "3.0.0",
+      "author": {
+        "name": "Alex Smedile"
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/alexsmedile/squirrel",
+      "repository": "https://github.com/alexsmedile/squirrel",
+      "keywords": [
+        "squirrel",
+        "skills",
+        "claude-code",
+        "adhd",
+        "accessibility",
+        "tldr",
+        "bluf",
+        "summarization",
+        "plain-language",
+        "output-style"
+      ],
+      "category": "productivity"
+    }
+  ]
+}

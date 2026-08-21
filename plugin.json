@@ -1,7 +1,8 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "squirrel",
-  "description": "Rewrite anything so a distracted reader actually finishes it \u2014 bottom line first, no preamble, no walls of text \u2014 then answer the 3-5 questions they would have asked next. Skill + slash command + five output styles, with deterministic benchmarks.",
   "version": "3.0.0",
+  "description": "Rewrite anything so a distracted reader actually finishes it \u2014 bottom line first, no preamble, no walls of text \u2014 then answer the 3-5 questions they would have asked next. Skill + slash command + five output styles, with deterministic benchmarks.",
   "author": {
     "name": "Alex Smedile",
     "url": "https://github.com/alexsmedile"
@@ -10,14 +11,20 @@
   "repository": "https://github.com/alexsmedile/squirrel",
   "license": "MIT",
   "keywords": [
+    "squirrel",
+    "skills",
+    "claude-code",
     "adhd",
     "accessibility",
     "tldr",
     "bluf",
     "summarization",
     "plain-language",
-    "anticipation",
-    "output-style",
-    "benchmarks"
-  ]
+    "output-style"
+  ],
+  "extensions": {
+    "com.google.antigravity": {
+      "description": "Bottom line first, no walls of text, nothing important dropped."
+    }
+  }
 }

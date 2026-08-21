@@ -1,23 +1,23 @@
 {
   "name": "squirrel",
-  "description": "Rewrite anything so a distracted reader actually finishes it \u2014 bottom line first, no preamble, no walls of text \u2014 then answer the 3-5 questions they would have asked next. Skill + slash command + five output styles, with deterministic benchmarks.",
   "version": "3.0.0",
-  "author": {
-    "name": "Alex Smedile",
-    "url": "https://github.com/alexsmedile"
-  },
-  "homepage": "https://github.com/alexsmedile/squirrel",
-  "repository": "https://github.com/alexsmedile/squirrel",
-  "license": "MIT",
-  "keywords": [
-    "adhd",
-    "accessibility",
-    "tldr",
-    "bluf",
-    "summarization",
-    "plain-language",
-    "anticipation",
-    "output-style",
-    "benchmarks"
-  ]
+  "description": "Rewrite anything so a distracted reader actually finishes it \u2014 bottom line first, no preamble, no walls of text \u2014 then answer the 3-5 questions they would have asked next. Skill + slash command + five output styles, with deterministic benchmarks.",
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks-codex.json",
+  "interface": {
+    "displayName": "Squirrel",
+    "shortDescription": "Bottom line first, no walls of text, nothing important dropped.",
+    "longDescription": "Rewrite anything so a distracted reader actually finishes it \u2014 bottom line first, no preamble, no walls of text \u2014 then answer the 3-5 questions they would have asked next. Skill + slash command + five output styles, with deterministic benchmarks.",
+    "developerName": "Alex Smedile",
+    "category": "Productivity",
+    "capabilities": [
+      "Read"
+    ],
+    "websiteURL": "https://github.com/alexsmedile/squirrel",
+    "defaultPrompt": [
+      "squirrel this thread and tell me what I actually need to do",
+      "/squirrel show compare these three options"
+    ],
+    "brandColor": "#8B5E34"
+  }
 }
