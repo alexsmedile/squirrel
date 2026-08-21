@@ -1,0 +1,10 @@
+{"id":"cmp-01","wants_visual":true,"q":"Compare Postgres, MySQL and SQLite for a single-writer desktop app: setup cost, concurrency, and file portability."}
+{"id":"cmp-02","wants_visual":true,"q":"Our API p99 latency by endpoint last week: /search 840ms, /cart 120ms, /checkout 2100ms, /home 90ms. Which should we fix first?"}
+{"id":"cmp-03","wants_visual":true,"q":"What are the tradeoffs between REST, GraphQL and gRPC for a mobile client on a flaky network?"}
+{"id":"str-01","wants_visual":true,"q":"Explain the directory layout of a typical Next.js app router project and what belongs in each folder."}
+{"id":"str-02","wants_visual":true,"q":"Walk me through what happens to a request as it passes through nginx, then a Rails app, then Postgres."}
+{"id":"pln-01","wants_visual":false,"q":"Why does my Python script leak memory over long runs and how do I find what is holding the references?"}
+{"id":"pln-02","wants_visual":false,"q":"What does the 'detached HEAD' state mean in git?"}
+{"id":"pln-03","wants_visual":false,"q":"Should I use a UUID or an auto-increment integer for my primary key?"}
+{"id":"pln-04","wants_visual":false,"q":"My React app works locally but the production build shows a blank white page. How do I debug it?"}
+{"id":"pln-05","wants_visual":false,"q":"Is it worth switching our test suite from Jest to Vitest?"}
