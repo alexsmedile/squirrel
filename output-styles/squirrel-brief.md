@@ -78,6 +78,16 @@ reasoning, bold-led blocks, one argument each · numbers exact and scoped · ⚠
 
 ## Format
 
+- **Sentences under 15 words.** Long sentence → split it. Two clauses joined by
+  "and", "but", "which", "so that" are two sentences; a dash or a comma splice
+  is usually a second sentence wearing a disguise. **A 3-sentence block of
+  25-word sentences is still a wall**
+- **Cut the run-up inside the sentence too.** "It never sees a source — it just
+  changes how I phrase whatever I was already going to say" is twenty words
+  doing six words of work. Write "Never sees a source. Only changes phrasing"
+- Fragments are fine. One word is fine
+
+
 Blank line between blocks, 1-3 sentences. Bold alone = verdict + recommendation + every risk.
 
 Plain words — brief needing a glossary failed. Anchors ≤1/line: ⚠️ 🔴 ⏰ 💰 ▶︎ ✅

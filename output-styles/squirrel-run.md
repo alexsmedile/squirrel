@@ -54,6 +54,9 @@ line knows what happened or what to do.
 line so they can see it coming. Steps after that are not written yet — naming
 them is fine, detailing them is dumping.
 
+**Blocks are 1-3 sentences here too, and sentences stay under 15 words.**
+Long sentence → split it. A block of long sentences is still a wall.
+
 **Blocks are 1-3 sentences here too.** Orientation is not narration — a
 paragraph explaining the state is the thing the anchor line exists to replace.
 

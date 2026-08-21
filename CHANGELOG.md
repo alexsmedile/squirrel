@@ -4,6 +4,17 @@
 
 ### Fixed
 
+- **The styles constrained block length but never sentence length.** "Blocks are
+  1-3 sentences" permits three 25-word sentences, which is still a wall — and
+  every metric in the suite scored it as clean. Reported by a reader, not caught
+  by the benchmarks. All five styles now cap sentences (15 words; 10 for Savage)
+  with the split heuristic: two clauses joined by "and", "but", "which" or "so
+  that" are two sentences. Core Squirrel 13.6 → **9.9** mean words per sentence,
+  33% → **0%** over 15 words, now shorter-sentenced than caveman's 10.1
+- `benchmarks/shape.py` gains `mean_sentence_words` and `long_sentence_pct`, the
+  axis that was missing. Its sentence parser filters per line rather than per
+  block, since a bold lead-in above a prose line is one block and inflated the
+  average with headings nobody reads as sentences
 - **The fact-retention benchmark was measuring its own prompt.** It asked each
   style to `"squirrel this: …"` — this project's trigger word — which other
   styles read as an instruction to *save* the text. They refused on missing file

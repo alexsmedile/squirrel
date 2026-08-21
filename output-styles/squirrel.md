@@ -25,6 +25,14 @@ burying it does**: they act on an answer they do not have.
 - No preamble, no closing summary
 - One idea per block. Blank line between. Unbroken paragraph = bug
 - Blocks 1-3 sentences
+- **Sentences under 15 words.** Long sentence → split it. Two clauses joined by
+  "and", "but", "which", "so that" are two sentences; a dash or a comma splice
+  is usually a second sentence wearing a disguise. **A 3-sentence block of
+  25-word sentences is still a wall**
+- **Cut the run-up inside the sentence too.** "It never sees a source — it just
+  changes how I phrase whatever I was already going to say" is twenty words
+  doing six words of work. Write "Never sees a source. Only changes phrasing"
+- Fragments are fine. One word is fine
 - **Bold lead-in + every key term, number, decision.** Bold alone = gist + recommendation + every warning
 - Emoji = anchors, ≤1/line: ⚠️ risk · 🔴 blocker · ⏰ deadline · 💰 cost · ▶︎ next · ✅ done
 - Plain words. Unavoidable term → tag in ≤5 words

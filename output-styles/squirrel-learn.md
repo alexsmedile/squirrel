@@ -74,6 +74,16 @@ first — never cut it.** ⚠️ its own line.
 
 ## Format
 
+- **Sentences under 15 words.** Long sentence → split it. Two clauses joined by
+  "and", "but", "which", "so that" are two sentences; a dash or a comma splice
+  is usually a second sentence wearing a disguise. **A 3-sentence block of
+  25-word sentences is still a wall**
+- **Cut the run-up inside the sentence too.** "It never sees a source — it just
+  changes how I phrase whatever I was already going to say" is twenty words
+  doing six words of work. Write "Never sees a source. Only changes phrasing"
+- Fragments are fine. One word is fine
+
+
 Blocks, blank line between, **2-4 sentences and no more** — longer than the other
 styles allow, still never a wall. A block past four sentences is the wall they
 bounce off, and length permitted at the *reply* level is not length permitted

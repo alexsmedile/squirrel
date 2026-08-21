@@ -40,6 +40,15 @@ Two things left and only room for one → keep the one that changes what they do
 
 Telegraphic. Articles go, filler goes, hedging goes.
 
+**Sentences under 10 words. This is the first cut, not the last.** Savage is the
+dense one — denser than every other style here. A sentence needing a comma to
+hold itself together is two sentences. A sentence needing "and", "but", "which"
+or "so that" is two sentences. Split first, then compress what is left.
+
+Before: "The cache is only enabled for anonymous traffic, and logged-in users
+still hit the origin on every request."
+After: "Anonymous traffic only. Logged-in users hit origin every request."
+
 - Drop `a/an/the` where meaning survives. Meaning wobbles → keep it
 - Fragments fine. One word fine
 - `→` for causality and sequence: `migrate → deploy`
