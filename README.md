@@ -12,7 +12,7 @@ Named for the thing that interrupts you mid-sentence.
 |---|---|---|
 | **Skill** `squirrel` | Per-request | "tldr this", "get to the point", pasted article, long email |
 | **Command** `/squirrel` | Per-request, explicit | You want a mode override: `/squirrel sttd <text>` |
-| **Output styles** ×3 | Persistent | You want *every* reply to behave this way |
+| **Output styles** ×5 | Persistent | You want *every* reply to behave this way |
 
 ## Contents
 
@@ -21,9 +21,11 @@ squirrel/
 ├── .claude-plugin/plugin.json
 ├── commands/           squirrel.md
 ├── output-styles/
-│   ├── squirrel.md              # core — the default
-│   ├── squirrel-rapid-fire.md   # core + anticipation block
-│   └── squirrel-brief.md        # executive — verdict/confidence up top
+│   ├── squirrel.md              # answer — the default
+│   ├── squirrel-brief.md        # decide — verdict, confidence, what flips it
+│   ├── squirrel-savage.md       # maximum density — cuts topics, not just words
+│   ├── squirrel-run.md          # execute — one step at a time, state anchored
+│   └── squirrel-learn.md        # learn — model first, detail hung on it
 └── skills/squirrel/
     ├── SKILL.md
     ├── references/
@@ -80,23 +82,45 @@ get to the point
 /squirrel bluf <paste>
 tldr what you just said
 
-/output-style Squirrel              # core
-/output-style Squirrel Rapid-Fire   # + anticipation on every reply
-/output-style Squirrel Brief        # executive shape
+/output-style Squirrel          # answer
+/output-style Squirrel Brief    # decide
+/output-style Squirrel Savage   # maximum density
+/output-style Squirrel Run      # multi-step execution
+/output-style Squirrel Learn    # understand something you'll need again
 ```
 
 Off: `/output-style default`, or "stop squirrel".
 
 ## Which style
 
-**Squirrel** — the default. Explaining, exploring, working through something.
+One per thing you are doing. They do not overlap, and each one falls back to a
+plain answer when the turn is not its kind of turn.
 
-**Squirrel Rapid-Fire** — when you're moving fast and want the follow-ups
-pre-empted. Costs more tokens per reply, saves whole turns.
+| Style | For | Shape |
+|---|---|---|
+| **Squirrel** | answering | Bottom line first, bold-led blocks. The default |
+| **Squirrel Brief** | deciding, reviewing | Verdict, confidence, what would change it |
+| **Squirrel Savage** | maximum density | Telegraphic, and whole topics cut — over a floor that numbers, scopes and warnings never cross |
+| **Squirrel Run** | multi-step work | One step at a time, state re-anchored, order never clipped |
+| **Squirrel Learn** | understanding something | Model first, detail hung on it. The one style where longer can be right |
 
-**Squirrel Brief** — when you're deciding, reviewing, or reporting. Leads with
-verdict, confidence, and what would change it. Skip it for exploratory work;
-there's no verdict to lead with.
+Anticipation — the 3-5 questions you were about to ask, answered — is a skill
+mode now (`/squirrel ask`), not a style, so it works on top of any of these.
+
+## Benchmarks
+
+Deterministic, no LLM judge. Method and results in [`benchmarks/`](benchmarks/).
+
+| | Squirrel | attention-kind | built-in Concise | caveman |
+|---|---|---|---|---|
+| chars vs unstyled | **−20%** | −13% | −11% | −33% |
+| words to the point | **0** | 0 | 44.2 | 31.7 |
+| answer in first line | **100%** | 100% | 0% | 0% |
+| longest wall (words) | **11.3** | 29.3 | 47 | 28.3 |
+| load-bearing facts kept | **12/12** | — | — | 6/12 |
+
+Small n throughout (6-24 questions, one generation). Directional, not
+publication numbers — every figure is reproducible from this repo.
 
 ## Not deployed
 

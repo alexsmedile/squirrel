@@ -14,7 +14,7 @@ license: MIT
 compatibility: claude-code opencode
 allowed-tools: [Read, WebFetch]
 metadata:
-  version: "2.2.0"
+  version: "3.0.0"
   category: "productivity"
   status: "published"
   tags: "adhd, accessibility, tldr, bluf, plain-language, summarization, anticipation"

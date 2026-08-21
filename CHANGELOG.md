@@ -1,5 +1,46 @@
 # Changelog
 
+## 3.0.0 — 2026-08-21
+
+Five styles, one per thing the reader is doing, and the first deterministic
+benchmarks in the bundle. Everything below was found or verified by measuring;
+three of the four bugs were invisible before there was a metric.
+
+**Styles.** `Squirrel Savage` (maximum density — telegraphic phrasing *and*
+ruthless topic selection, over a floor that numbers, scopes and warnings never
+cross), `Squirrel Run` (multi-step execution), `Squirrel Learn` (understanding
+something you will need again). `Squirrel Rapid-Fire` retired: it was core
+Squirrel plus a block the skill already owned.
+
+**Anticipation is a mode, not a style.** `ASK`, forced with `/squirrel ask`, so
+it composes with any style instead of duplicating one.
+
+**Visual output.** A shared "show it when showing beats telling" rule in every
+style, and a `SHOW` lever in the skill — where it matters most, since the skill
+holds the whole source and can see the comparison buried in six paragraphs.
+
+**Benchmarks** (`benchmarks/`, no LLM judge): fact-retention with labelled
+canaries, visual-fit scoring both missed and gratuitous devices, and Brief's
+decision path.
+
+Fixed by measurement:
+
+- **Brief applied its frame to turns with no decision in them**, coming out 9%
+  *longer* than no style at all. Gate promoted above the frame, fallback rules
+  inlined rather than referenced. +9% → −8%, answer-first 50% → 100%
+- **The styles suppressed tables**: 0% visual on content shaped for it, below
+  vanilla Claude's 60%. Now 100%, with 0% gratuitous — and output got *shorter*,
+  because devices replace prose instead of decorating it
+- **Run buried its line-one outcome** under orientation prose. 0% → 100% answer-first
+- **Learn taught how-to questions nobody asked to understand.** +48% → +2% chars
+
+Squirrel now leads every measured axis except raw compression, which caveman
+wins by dropping half the load-bearing facts (6/12 against Squirrel's 12/12).
+
+**Also:** `/tldr` and `/gttp` command aliases removed (both remain skill trigger
+words); the bundle is a git repo; style openings rewritten in the project's own
+framing, with attention-span and caveman credited as inspirations.
+
 ## 2.2.0 — 2026-08-18
 
 Fresh review of the minified skill returned **revise** with four blockers — all
