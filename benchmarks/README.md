@@ -136,9 +136,34 @@ table scored as the worst wall in the corpus — punishing exactly the structure
 the styles exist to produce. `prose_wall_words` excludes tables, fenced code and
 lists; `structured_fraction` reports how much of the reply they carry.
 
+**Sentence length was the blind spot.** Every metric above scored a block of
+three 25-word sentences as clean: the point landed early, the bold anchors were
+there, the block was short by sentence *count*. A reader reported it as a wall
+anyway, and they were right. `mean_sentence_words` and `long_sentence_pct` (over
+15 words) are the axis that was missing — added after the fact, which is the
+honest order in which it happened.
+
+The sentence parser filters **per line**, not per block. A bold lead-in above a
+prose line is one block, and counting the heading as part of the sentence
+inflated the average with text nobody reads as a sentence.
+
+| arm | chars | words to point | answer first | prose wall | mean sentence | >15w |
+|---|---|---|---|---|---|---|
+| no style | 1324 | 63.3 | 0% | 55.3 | 23.6 | 59% |
+| caveman | 884 | 31.7 | 0% | 28.0 | 10.1 | 18% |
+| attention-span | 1155 | 0 | 100% | 29.3 | 17.2 | 66% |
+| **Squirrel** | 932 | **0** | **100%** | **16.8** | 12.5 | 25% |
+
+Squirrel before the sentence cap: 13.6 mean, 33% over 15 words. The cap moved it
+to 9.9 / 0% in isolation; adding four further rules in the same release diluted
+it back to 12.5 / 25%, and promoting the cap to the headline rule is the current
+state. **That last figure needs a clean re-run at higher n** — the confirming run
+returned the pre-promotion numbers.
+
+Older figures, before the sentence metrics existed:
+
 | arm | chars | words to point | answer first | prose wall | structured |
 |---|---|---|---|---|---|
-| no style | 1256 | 63.3 | 0% | 48.3 | 0.40 |
 | **Squirrel** | 1067 | **0** | **100%** | **12.3** | 0.86 |
 | Squirrel Savage | 1062 | 0 | 100% | 17.0 | 0.81 |
 | Squirrel Brief | 1220 | 0 | 100% | 24.8 | 0.80 |

@@ -27,8 +27,10 @@ off the shape of the text, and reproducible from this repo.
 |---|---|---|---|---|---|
 | words before the point | 63.3 | 31.7 | 44.2 | 0 | **0** |
 | answer in the first line | 0% | 0% | 0% | 100% | **100%** |
-| longest prose wall | 48.3 | 28.0 | 48.3 | 29.3 | **12.3** |
-| chars vs unstyled | — | **−30%** | −6% | −8% | −15% |
+| longest prose wall | 55.3 | 28.0 | 48.3 | 29.3 | **16.8** |
+| mean sentence (words) | 23.6 | **10.1** | — | 17.2 | 12.5 |
+| sentences over 15 words | 59% | **18%** | — | 66% | 25% |
+| chars vs unstyled | — | **−33%** | −6% | −8% | −30% |
 | load-bearing facts kept | 12/12 | 11/12 | 12/12 | 12/12 | **12/12** |
 
 **caveman wins on raw compression and loses the reader anyway.** 30% shorter, but
@@ -40,8 +42,12 @@ to the point and 0% answer-first — on shape, statistically indistinguishable f
 no style at all. It says less. It does not say the important part first.
 
 **attention-span front-loads as well as Squirrel does** — same 0 words to the
-point, same 100% answer-first. Squirrel's margin is block discipline: a 12.3-word
-longest prose wall against 29.3, in 8% fewer characters.
+point, same 100% answer-first. Squirrel's margin is density: a 16.8-word longest
+prose wall against 29.3, and sentences averaging 12.5 words against 17.2.
+
+**caveman still writes the shortest sentences** — 10.1 words against Squirrel's
+12.5. That gap is the one live piece of the comparison, and it came from a reader
+saying the replies still read as walls. The sentence cap closed most of it.
 
 > [!NOTE]
 > **Fact retention barely separates these.** Every style here keeps 12 of 12
