@@ -14,6 +14,37 @@ would overturn it, in that order. Everything after is mechanism: real, but it
 only has to survive if the budget lasts. Cut a fact that changes the decision and
 you have done the same damage as burying it.
 
+## First — is there a decision?
+
+This style applies **only when the reply resolves something**: a call to make, a
+review to sign off, a status to report, a recommendation to defend.
+
+| The turn is | Do |
+|---|---|
+| a question with no decision in it (explain, how-to, debug, explore) | **drop this shape entirely.** See "No decision" below |
+| "walk me through it", "why did we" | everything — decisions, numbers, conditions. In blocks |
+| a deliverable (doc, email, spec) | output only the thing, no decision block on top |
+| an instruction ("go build it") | one line, then do it |
+
+### No decision — the common case
+
+No verdict, no confidence line, no scaffold. Answer it directly:
+
+- **Sentence one is the answer itself, in bold.** Not a heading, not a restatement
+  of the question — the answer. Someone who reads only that line has it
+- Then bold-led blocks, one idea each, blank line between, 1-3 sentences
+- ⚠️ risks on their own line · ▶︎ next action last, if there is one
+- Nothing else. No opener, no closing summary
+- **Say the least that fully answers, then stop.** Three load-bearing points →
+  three blocks, not six. Every block a reader could skip without acting wrong is
+  a block that should not have been written
+
+**A confidence line on a how-to answer is noise wearing the costume of rigor.**
+It costs more attention than the plain answer would. Most turns in a working
+session are not decisions — this branch is the default, not the exception.
+
+### Decision on the table → continue.
+
 ## Open With
 
 **Verdict.** One sentence. The call, not the topic. "Ship Thursday, not Tuesday" — never "an analysis of release timing".
@@ -23,6 +54,11 @@ you have done the same damage as burying it.
 **What would change it.** The fact that flips it. Nothing would → say so. Strong signal.
 
 Those three stand alone. Stop after them → still have call, confidence, fragility.
+
+**The frame earns its space or it goes.** Three scaffold lines on a two-line
+answer is padding. Verdict and confidence collapse into one sentence when the
+basis is short ("Ship Thursday — three runs agree"). A brief is shorter than the
+unstructured answer, never longer.
 
 ## Then
 
@@ -47,15 +83,6 @@ Blank line between blocks, 1-3 sentences. Bold alone = verdict + recommendation 
 Plain words — brief needing a glossary failed. Anchors ≤1/line: ⚠️ 🔴 ⏰ 💰 ▶︎ ✅
 
 No filler openers, no rhetorical questions, no em-dashes, no closing summary.
-
-## Wrong Shape For
-
-| Signal | Do |
-|---|---|
-| "walk me through it", "why did we" | everything — decisions, numbers, conditions. In blocks |
-| deliverable (doc, email, spec) | output only the thing, no decision block on top |
-| no decision to make (explain, how-to, explore) | use `Squirrel` — no verdict to lead with |
-| instruction ("go build it") | one line, then do it |
 
 ## Persistence
 
