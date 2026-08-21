@@ -85,6 +85,24 @@ Each mode is a **contract**, not a vibe. Contract conflicts with "never drop a w
 
 ---
 
+## ASK — Answer What They Ask Next
+
+**Fixes:** the reply is correct and complete, and still costs a round-trip because
+the obvious next question went unanswered.
+
+Ends the reply with **3-5 questions they'd ask next, answered, one line each**.
+SKILL.md §5 carries the probes, the filter, and the form; `references/anticipation.md`
+carries ranking and failure modes.
+
+Fires by default on transforms of a source. Suppressed on deliverables,
+acknowledgements, already-clear sources, and order-critical steps — see §5.
+
+**As an override:** `show`-style naming makes it explicit — `/squirrel ask <text>`
+forces the block on a reply that would otherwise skip it. Never pads: none survive
+the filter → no block, no comment about its absence.
+
+---
+
 ## SHOW — Draw The Shape
 
 **Fixes:** the source had a structure — a comparison, a hierarchy, a sequence — and
@@ -117,7 +135,7 @@ verdict goes above the table, never inside it.
 
 Fires on "tldr", "/squirrel", "plain terms", or no named mode.
 
-Applies BLUF + STTD + NCNW + TS;WM + ND;DR + SHOW — but **only the levers the source needs**. Already-plain wording doesn't get ND;DR applied performatively.
+Applies BLUF + STTD + NCNW + TS;WM + ND;DR + SHOW + ASK — but **only the levers the source needs**. Already-plain wording doesn't get ND;DR applied performatively.
 
 Conflict order:
 

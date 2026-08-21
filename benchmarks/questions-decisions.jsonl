@@ -1,0 +1,4 @@
+{"id":"dec-01","wants_visual":false,"q":"We have two days before the release. The new caching layer passes all tests but has only run for six hours in staging. Should we ship it Thursday or hold it to the next cycle?"}
+{"id":"dec-02","wants_visual":false,"q":"Our CI bill went from $400 to $2,100 a month after we added the matrix build. The matrix catches roughly one platform-specific bug a quarter. Keep it or cut it back?"}
+{"id":"dec-03","wants_visual":false,"q":"Review this decision for me: we're planning to move session storage from Redis to Postgres to reduce our infra footprint. Sessions are read on every request, about 4k reads/sec at peak."}
+{"id":"dec-04","wants_visual":false,"q":"Two engineers disagree: one wants to rewrite the parser, one wants to patch it. The parser has had 11 bugs in six months and about 800 lines. Who's right?"}

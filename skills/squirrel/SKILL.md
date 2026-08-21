@@ -6,7 +6,7 @@ description: |
   on "squirrel", "tldr", "tl;dr", "get to the point", "gttp", "plain terms", "in
   plain english", "eli5", "simplify this", "too long", "summarize this", "make
   this readable", "I can't focus on this", a named mode (BLUF, STTD, NCNW, TS;WM,
-  ND;DR, SHOW, ALL), or a pasted article, email, doc, spec, thread, or error dump. Takes pasted
+  ND;DR, SHOW, ASK, ALL), or a pasted article, email, doc, spec, thread, or error dump. Takes pasted
   text, a file path, a URL, or the previous turn. NOT for translating between
   languages, refactoring code, ghostwriting a summary the user will publish, or
   text already short and clear.
@@ -123,7 +123,7 @@ A question the source can't answer is usually the wrong question. "Not covered" 
 
 Silent on: deliverables · acknowledgements · already-clear sources · order-critical steps.
 
-Ranking, reasons, failure modes: `references/anticipation.md`
+Named `ASK` when forced explicitly. Ranking, reasons, failure modes: `references/anticipation.md`
 
 Unsure whether to transform at all, or handling a deliverable? `examples/before-after.md`
 

@@ -89,3 +89,22 @@ real — both latency numbers and a staleness warning — which is the differenc
 between compressing words and selecting content.
 
 **n=3 sources, 12 canaries, 1 generation.** Directional.
+
+## decision path (Brief)
+
+Brief has two branches and the question sets above only exercise the fallback,
+since they are all how-to and debug. Four decision-shaped questions check the
+branch that gives the style its name.
+
+```bash
+python3 decisions.py <style.md> <out.json>
+```
+
+| | Squirrel Brief | Squirrel (control) |
+|---|---|---|
+| verdict on line one | 100% | 100% |
+| confidence named | **100%** | 0% |
+| what-would-change-it | **100%** | 25% |
+
+The control matters: core Squirrel front-loads a verdict too, so only the
+confidence and fragility lines show the style is doing something. **n=4.**
