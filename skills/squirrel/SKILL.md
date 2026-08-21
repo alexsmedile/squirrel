@@ -11,7 +11,7 @@ description: |
   languages, refactoring code, ghostwriting a summary the user will publish, or
   text already short and clear.
 license: MIT
-compatibility: claude-code opencode
+compatibility: claude-code codex opencode antigravity
 allowed-tools: [Read, WebFetch]
 metadata:
   version: "3.0.0"
@@ -26,7 +26,7 @@ You already write short. Compressing is where you drift — smoothing away the f
 
 ## 1. Source
 
-text → use · path → read · URL → WebFetch; blocked or thin → `scrapekit` skill if present, else ask them to paste · "this"/∅ → previous turn · many files → ask which
+text → use · path → read (any file-read tool) · URL → fetch (any web-fetch tool); blocked or thin → `scrapekit` skill if present, else ask them to paste · "this"/∅ → previous turn · many files → ask which
 
 ## 2. Off-switch — check before transforming
 

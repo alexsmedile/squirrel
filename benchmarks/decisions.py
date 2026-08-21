@@ -1,11 +1,19 @@
 #!/usr/bin/env python3
 """Decision-path check: does Brief actually produce verdict + confidence +
 what-would-change-it when the turn IS a decision?"""
+import os
+import pathlib
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parent
+
+# The generator arm needs a hermetic `claude -p` adapter. Point BENCH_ADAPTER at a
+# directory containing adapters.py, or drop one beside this file.
+_ADAPTER = os.environ.get("BENCH_ADAPTER", str(HERE))
 import json, os, re, sys, concurrent.futures as cf
-H = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                 "..", "attention-span", "benchmarks", "harness"))
-sys.path.insert(0, H); import adapters
-Q = "/Users/alex/vault/data/skills_db/squirrel/benchmarks/questions-decisions.jsonl"
+sys.path.insert(0, _ADAPTER)
+import adapters
+Q = str(HERE / "questions-decisions.jsonl")
 style = sys.argv[1]
 body = open(style).read() if style != "none" else None
 qs = [json.loads(l) for l in open(Q) if l.strip()]

@@ -1,14 +1,23 @@
 #!/usr/bin/env python3
 """SHOW-lever check: give the skill prose that hides a shape, see if it draws it.
 Also checks the guardrail: no invented cells."""
-import json, os, sys, concurrent.futures as cf
-H = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                 "..", "attention-span", "benchmarks", "harness"))
-sys.path.insert(0, H); import adapters
-sys.path.insert(0, "/Users/alex/vault/data/skills_db/squirrel/benchmarks"); import visual
+import os
+import pathlib
 
-SKILL = open("/Users/alex/vault/data/skills_db/squirrel/skills/squirrel/SKILL.md").read()
-MODES = open("/Users/alex/vault/data/skills_db/squirrel/skills/squirrel/references/modes.md").read()
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parent
+
+# The generator arm needs a hermetic `claude -p` adapter. Point BENCH_ADAPTER at a
+# directory containing adapters.py, or drop one beside this file.
+_ADAPTER = os.environ.get("BENCH_ADAPTER", str(HERE))
+import json, os, sys, concurrent.futures as cf
+sys.path.insert(0, _ADAPTER)
+import adapters
+sys.path.insert(0, str(HERE))
+import visual
+
+SKILL = open(ROOT / "skills" / "squirrel" / "SKILL.md").read()
+MODES = open(ROOT / "skills" / "squirrel" / "references" / "modes.md").read()
 BODY = SKILL + "\n\n---\n# references/modes.md\n\n" + MODES
 
 CASES = [

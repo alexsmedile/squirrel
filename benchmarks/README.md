@@ -1,5 +1,11 @@
 # Benchmarks
 
+`facts.py` and `visual.py` are pure scorers — give them an answers file and they
+run anywhere, no CLI and no network. The `gen_*.py` / `decisions.py` / `show_lever.py`
+scripts generate answers and need a hermetic adapter exposing
+`generate(question, style_body)`; point `BENCH_ADAPTER` at a directory containing
+`adapters.py`, or drop one beside them.
+
 Deterministic checks on what the styles do. No LLM judge: every metric is read
 off the shape of the text, so a run is reproducible and a number can be argued
 with.
