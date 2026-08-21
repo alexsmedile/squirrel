@@ -6,7 +6,7 @@ description: |
   on "squirrel", "tldr", "tl;dr", "get to the point", "gttp", "plain terms", "in
   plain english", "eli5", "simplify this", "too long", "summarize this", "make
   this readable", "I can't focus on this", a named mode (BLUF, STTD, NCNW, TS;WM,
-  ND;DR, ALL), or a pasted article, email, doc, spec, thread, or error dump. Takes pasted
+  ND;DR, SHOW, ALL), or a pasted article, email, doc, spec, thread, or error dump. Takes pasted
   text, a file path, a URL, or the previous turn. NOT for translating between
   languages, refactoring code, ghostwriting a summary the user will publish, or
   text already short and clear.
@@ -61,8 +61,31 @@ Levers — match to what's wrong with the source. Default: whatever it needs. Na
 | wall of text | **NCNW** — blocks, anchors, air |
 | passive, nothing to do | **TS;WM** — action verbs |
 | jargon | **ND;DR** — plain words |
+| shaped content flattened into prose | **SHOW** — draw the shape |
 
 Stacking → conflict order: **safety > BLUF > NCNW > ND;DR/TS;WM**. Safety = numbers, warnings, scoped conditions; always wins.
+
+**SHOW — the source had a shape and lost it.** You hold the whole text, so you
+can see what a reader skimming it cannot: four options compared across the same
+three axes, spread over six paragraphs. Rebuild the shape.
+
+| In the source | Draw |
+|---|---|
+| items compared on shared axes | table — items as rows, axes as columns |
+| numbers whose proportion is the point | bars `████░░ 840ms`, sorted, longest first |
+| nesting, containment, a file layout | tree `├── └──`, annotate only the lines that matter |
+| states across items | ✅ done · 🟡 in progress · 🔴 blocked · ⬜ not started |
+| a sequence of stages | numbered steps, or `a → b → c` on one line |
+
+The device **replaces** those paragraphs — it never sits on top of them. After
+it, write only what it cannot hold: the recommendation, the caveat, the action.
+
+**Only from what the source actually says.** A cell you cannot fill from the text
+is not a cell to guess — mark it "not stated" or drop the column. Inventing a
+number to complete a row is the §4 failure in table form.
+
+Prose stays the default: one thing described, a cause, an argument → sentences.
+A one-row table or a tree of a flat list costs attention and returns nothing.
 
 Mode contracts, guardrails, length targets per source type: `references/modes.md`
 
@@ -108,7 +131,7 @@ Unsure whether to transform at all, or handling a deliverable? `examples/before-
 
 **Re-scan the source, don't check from memory** — dropped facts are invisible from the draft alone.
 
-line one alone = the answer? · bold alone = gist + warnings? · every number, date, threshold, name, ID and warning from the source present and still scoped? · anything withheld, named? · every `Q:` unanswerable from the text above?
+line one alone = the answer? · bold alone = gist + warnings? · every table cell traceable to the source? · every number, date, threshold, name, ID and warning from the source present and still scoped? · anything withheld, named? · every `Q:` unanswerable from the text above?
 
 ## Related
 

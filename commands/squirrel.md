@@ -11,7 +11,7 @@ Apply the `squirrel` skill to whatever the user passed.
 ## Parsing $ARGUMENTS
 
 **First token may be a mode.** If it matches one of `bluf`, `sttd`, `ncnw`,
-`nc;nw`, `tswm`, `ts;wm`, `nddr`, `nd;dr`, `all` (case-insensitive), treat it as
+`nc;nw`, `tswm`, `ts;wm`, `nddr`, `nd;dr`, `show`, `all` (case-insensitive), treat it as
 a mode override and the rest as the source. Otherwise the whole argument is the
 source and you auto-diagnose.
 

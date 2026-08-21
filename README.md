@@ -27,7 +27,7 @@ squirrel/
 └── skills/squirrel/
     ├── SKILL.md
     ├── references/
-    │   ├── modes.md             # BLUF / STTD / NCNW / TS;WM / ND;DR contracts
+    │   ├── modes.md             # BLUF / STTD / NCNW / TS;WM / ND;DR / SHOW contracts
     │   ├── format-guide.md      # emoji anchors, tables, length targets
     │   └── anticipation.md      # deriving the questions, and the hard filter
     └── examples/before-after.md

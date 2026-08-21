@@ -39,3 +39,24 @@ instead of decorating it (chars vs unstyled −12% → −20%, longest wall 14.5
 
 **n=10 questions, 1 generation.** Directional. The effect is large and both
 doors stayed shut, but these are not publication numbers.
+
+## SHOW lever (skill)
+
+The skill has the stronger case for visual work: it holds the whole source, so it
+can see the comparison spread over six paragraphs that a reader skimming cannot.
+`SHOW` rebuilds that shape.
+
+Checked on four sources — two whose prose hides a shape, two that are genuinely
+prose — with canary facts that must survive the transform:
+
+| | result |
+|---|---|
+| visual when the source had a shape | 100% (2/2) |
+| gratuitous on plain prose | 0% (0/2) |
+| canary facts lost | none |
+
+The guardrail held under pressure: asked to compare three databases on file
+portability where the source only characterises one, it marked the cell "not
+applicable" rather than inventing a value.
+
+**n=4.** Small; the failure modes are visible, the rates are not precise.

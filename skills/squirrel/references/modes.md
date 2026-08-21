@@ -85,11 +85,39 @@ Each mode is a **contract**, not a vibe. Contract conflicts with "never drop a w
 
 ---
 
+## SHOW — Draw The Shape
+
+**Fixes:** the source had a structure — a comparison, a hierarchy, a sequence — and
+wrote it as prose. The reader has to rebuild it in their head to use it.
+
+- Comparison across shared axes → table, items as rows, axes as columns
+- Proportion between numbers → bars, sorted longest first
+- Nesting or layout → tree, annotate only the load-bearing lines
+- States across items → ✅ 🟡 🔴 ⬜
+- Stages → numbered steps, or `a → b → c` inline
+
+The device replaces the prose it came from. After it, only what it cannot carry:
+recommendation, caveat, action.
+
+**Terminal-safe:** under 5 rows and 4 columns, no colour, no ASCII art. Too wide →
+drop the least decision-relevant column, never a row.
+
+**Guardrail:** every cell comes from the source. Cannot fill one → "not stated", or
+drop the column. Never invent a value to complete a row — that is the §4 failure
+wearing a table. And a device with nothing to compare or nest is decoration: a
+one-row table, a bar of a single number, a tree of a flat list all cost attention
+and return nothing. Prose is the default.
+
+**Stacks with everything.** SHOW settles *form*; BLUF still owns line one, and the
+verdict goes above the table, never inside it.
+
+---
+
 ## ALL — the stacked default
 
 Fires on "tldr", "/squirrel", "plain terms", or no named mode.
 
-Applies BLUF + STTD + NCNW + TS;WM + ND;DR — but **only the levers the source needs**. Already-plain wording doesn't get ND;DR applied performatively.
+Applies BLUF + STTD + NCNW + TS;WM + ND;DR + SHOW — but **only the levers the source needs**. Already-plain wording doesn't get ND;DR applied performatively.
 
 Conflict order:
 
