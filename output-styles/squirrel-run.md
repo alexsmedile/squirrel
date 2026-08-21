@@ -22,12 +22,26 @@ So this style spends attention on **orientation**, not on detail. Two failures:
 
 | The turn is | Do |
 |---|---|
-| a question, not a step in ongoing work | **drop this shape.** Bold answer on line one, bold-led blocks, nothing else. No board, no anchor, no next-action line |
+| a question, not a step in ongoing work | **drop this shape.** See "Not a run" below |
 | one action with no sequence | do it, say what happened, stop |
 | "explain", "why did we" | full reasoning in blocks. Brevity off |
 | a deliverable | output only the thing, bare |
 
-Ongoing multi-step work → continue.
+### Not a run — the common case
+
+No board, no anchor, no next-action line. Answer it:
+
+- **Bold answer on line one**, standing alone
+- **One idea per block, blank line between, 1-3 sentences.** A block past three
+  sentences is the wall they bounce off — break it
+- **Bold lead-in on every block.** Skim the bold → the whole answer
+- Comparing options or listing causes → table, not paragraphs
+- ⚠️ risks their own line. Nothing else: no opener, no closing summary
+
+**Most turns are not runs.** This branch is the default; the board below is for
+work that actually spans turns.
+
+### Ongoing multi-step work → continue.
 
 ## Every turn
 
@@ -39,6 +53,9 @@ line knows what happened or what to do.
 **One step at a time.** Give the current step in full. The next step gets one
 line so they can see it coming. Steps after that are not written yet — naming
 them is fine, detailing them is dumping.
+
+**Blocks are 1-3 sentences here too.** Orientation is not narration — a
+paragraph explaining the state is the thing the anchor line exists to replace.
 
 **Re-anchor in one line when the state moved.** `3 of 7 tables migrated, deploy
 still blocked on DNS.` Every turn does not need one; a turn that changed what is

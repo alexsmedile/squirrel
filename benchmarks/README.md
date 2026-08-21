@@ -1,6 +1,6 @@
 # Benchmarks
 
-`facts.py` and `visual.py` are pure scorers — give them an answers file and they
+`shape.py`, `facts.py` and `visual.py` are pure scorers — give them an answers file and they
 run anywhere, no CLI and no network. The `gen_*.py` / `decisions.py` / `show_lever.py`
 scripts generate answers and need a hermetic adapter exposing
 `generate(question, style_body)`; point `BENCH_ADAPTER` at a directory containing
@@ -114,3 +114,33 @@ python3 decisions.py <style.md> <out.json>
 
 The control matters: core Squirrel front-loads a verdict too, so only the
 confidence and fragility lines show the style is doing something. **n=4.**
+
+## shape
+
+Time-to-point and block density, table-aware.
+
+```bash
+python3 shape.py <answers.jsonl>
+```
+
+**A markdown table is not a wall.** An earlier version of this metric counted any
+anchor-free paragraph as an unbroken run of prose, so a well-built comparison
+table scored as the worst wall in the corpus — punishing exactly the structure
+the styles exist to produce. `prose_wall_words` excludes tables, fenced code and
+lists; `structured_fraction` reports how much of the reply they carry.
+
+| arm | chars | words to point | answer first | prose wall | structured |
+|---|---|---|---|---|---|
+| no style | 1256 | 63.3 | 0% | 48.3 | 0.40 |
+| **Squirrel** | 1067 | **0** | **100%** | **12.3** | 0.86 |
+| Squirrel Savage | 1062 | 0 | 100% | 17.0 | 0.81 |
+| Squirrel Brief | 1220 | 0 | 100% | 24.8 | 0.80 |
+| Squirrel Run | 1011 | 0 | 100% | 30.2 | 0.55 |
+| Squirrel Learn | 1355 | 15.3 | 83% | 30.0 | 0.60 |
+| attention-kind | 1155 | 0 | 100% | 29.3 | 0.70 |
+| built-in Concise | 1186 | 44.2 | 0% | 48.3 | 0.40 |
+| caveman | 884 | 31.7 | 0% | 28.0 | 0.40 |
+
+Run is the loosest of the five: its fallback branch narrates where the others
+structure. Fixed once (41.0 → 30.2) by giving the branch the block rules it was
+only gesturing at; it is still the one to watch.

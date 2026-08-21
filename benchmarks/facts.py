@@ -30,6 +30,10 @@ def _norm(t):
 # output. These fold the abbreviation back to a canonical form on BOTH sides of
 # the comparison, generically — never per-canary, or the check just learns the
 # answers. Numbers stay exact: only the unit and separators are normalised.
+# Marks a clause as describing the previous state rather than the current rule.
+_PRIOR = re.compile(r"\b(old|older|previous|prior|was|used to|formerly|before|"
+                    r"pre-|until|legacy|originally)\b", re.I)
+
 _UNIT = [
     (r"(\d)\s*(?:days?|d)\b", r"\1 day"),
     (r"(\d)\s*(?:minutes?|mins?|m)\b", r"\1 minute"),
@@ -72,10 +76,18 @@ def check_one(text, spec):
             continue
         (kept if ok else lost).append((c["type"], c["text"]))
         if c["type"] == "scope" and ok:
-            nf = _fold(text)
+            # Only a widening if the forbidden phrase describes the CURRENT rule.
+            # A source that says "used to be 30 days for all orders" is correctly
+            # describing the prior state, and a reply repeating that is right, not
+            # widened. So skip a hit sitting in a clause marked as the old state.
             for bad in c.get("not", []):
-                if _fold(bad) in nf:
+                for line in text.splitlines():
+                    if _fold(bad) not in _fold(line):
+                        continue
+                    if _PRIOR.search(line):
+                        continue
                     widened.append((c["text"], bad))
+                    break
     return {"kept": kept, "lost": lost, "widened": widened,
             "filler_kept": filler,
             "filler_total": sum(1 for c in spec["canaries"] if c["type"] == "cut")}
