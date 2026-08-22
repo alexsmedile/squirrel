@@ -25,29 +25,37 @@ off the shape of the text, and reproducible from this repo.
 
 | | no style | caveman | built-in Concise | attention-span | **Squirrel** |
 |---|---|---|---|---|---|
-| words before the point | 63.3 | 31.7 | 44.2 | 0 | **0** |
-| answer in the first line | 0% | 0% | 0% | 100% | **100%** |
-| longest prose wall | 55.3 | 28.0 | 48.3 | 29.3 | **16.8** |
-| mean sentence (words) | 23.6 | **10.1** | — | 17.2 | 12.5 |
-| sentences over 15 words | 59% | **18%** | — | 66% | 25% |
-| chars vs unstyled | — | **−33%** | −6% | −8% | −30% |
+| words before the point | 67.7 | 50.0 | 44.2 | 0 | **0** |
+| answer in the first line | 0% | 13% | 0% | 100% | **100%** |
+| longest prose wall | 41.4 | 17.2 | 48.3 | 29.3 | **15.2** |
+| mean sentence (words) | 18.9 | **6.9** | — | 17.2 | 9.4 |
+| sentences over 15 words | 48% | **3%** | — | 66% | 21% |
+| chars vs unstyled | — | **−58%** | −6% | −8% | −45% |
 | load-bearing facts kept | 12/12 | 11/12 | 12/12 | 12/12 | **12/12** |
 
-**caveman wins on raw compression and loses the reader anyway.** 30% shorter, but
-31.7 words before the point and the answer is never in the first line. It
-compresses words; it does not reorder for whoever has to act on them.
+The no-style, caveman and Squirrel columns are one run at **n=30** (10 questions ×
+3 generations, `claude-sonnet-5`). Concise and attention-span are older
+single-generation runs and are not directly comparable on the rows where the
+larger run moved — they are kept for the shape claim, which is a 0%/100% split
+no plausible n closes.
+
+**caveman wins on raw compression and loses the reader anyway.** 58% shorter, but
+50 words before the point and the answer reaches the first line 13% of the time.
+It compresses words; it does not reorder for whoever has to act on them.
 
 **Claude Code's built-in Concise style removes narration, not burial.** 44 words
 to the point and 0% answer-first — on shape, statistically indistinguishable from
 no style at all. It says less. It does not say the important part first.
 
 **attention-span front-loads as well as Squirrel does** — same 0 words to the
-point, same 100% answer-first. Squirrel's margin is density: a 16.8-word longest
-prose wall against 29.3, and sentences averaging 12.5 words against 17.2.
+point, same 100% answer-first. Squirrel's margin is density: a 15.2-word longest
+prose wall against 29.3.
 
-**caveman still writes the shortest sentences** — 10.1 words against Squirrel's
-12.5. That gap is the one live piece of the comparison, and it came from a reader
-saying the replies still read as walls. The sentence cap closed most of it.
+**caveman still writes the shortest sentences** — 6.9 words against Squirrel's
+9.4, and 3% over fifteen against 21%. That gap is the one live piece of the
+comparison, and it came from a reader saying the replies still read as walls. The
+sentence cap closed most of it: 18.9 → 9.4 mean, 48% → 21% long. caveman buys its
+remaining margin by not front-loading.
 
 > [!NOTE]
 > **Fact retention barely separates these.** Every style here keeps 12 of 12

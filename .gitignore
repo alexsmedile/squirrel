@@ -6,3 +6,7 @@ _archive/
 _archived/
 _backup/
 _backups/
+
+# Python
+__pycache__/
+*.pyc

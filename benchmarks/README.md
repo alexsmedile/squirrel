@@ -2,9 +2,17 @@
 
 `shape.py`, `facts.py` and `visual.py` are pure scorers — give them an answers file and they
 run anywhere, no CLI and no network. The `gen_*.py` / `decisions.py` / `show_lever.py`
-scripts generate answers and need a hermetic adapter exposing
-`generate(question, style_body)`; point `BENCH_ADAPTER` at a directory containing
-`adapters.py`, or drop one beside them.
+scripts generate answers through `adapters.py`, a hermetic `claude -p` wrapper that
+strips settings, MCP servers and tools so an arm measures one style body and
+nothing else. `BENCH_ADAPTER` points at a different one.
+
+```bash
+# n=30 per arm; first arm is the `default` column, each later one gets a file
+BENCH_N=3 python3 gen_shape.py out.jsonl none ../output-styles/squirrel.md
+python3 shape.py out.jsonl
+```
+
+`BENCH_MODEL` (default `claude-sonnet-5`) and `BENCH_N` (default 3) control the run.
 
 Deterministic checks on what the styles do. No LLM judge: every metric is read
 off the shape of the text, so a run is reproducible and a number can be argued
@@ -147,18 +155,27 @@ The sentence parser filters **per line**, not per block. A bold lead-in above a
 prose line is one block, and counting the heading as part of the sentence
 inflated the average with text nobody reads as a sentence.
 
+Current run, **n=30 per arm** (10 questions x 3 generations, `claude-sonnet-5`),
+reproducible with `gen_shape.py`:
+
 | arm | chars | words to point | answer first | prose wall | mean sentence | >15w |
 |---|---|---|---|---|---|---|
-| no style | 1324 | 63.3 | 0% | 55.3 | 23.6 | 59% |
-| caveman | 884 | 31.7 | 0% | 28.0 | 10.1 | 18% |
-| attention-span | 1155 | 0 | 100% | 29.3 | 17.2 | 66% |
-| **Squirrel** | 932 | **0** | **100%** | **16.8** | 12.5 | 25% |
+| no style | 1814 | 67.7 | 0% | 41.4 | 18.9 | 48% |
+| caveman | 767 | 50.0 | 13% | 17.2 | **6.9** | **3%** |
+| **Squirrel** | 997 | **0** | **100%** | **15.2** | 9.4 | 21% |
+| Squirrel Savage | 1449 | 0 | 100% | 21.3 | 12.5 | 29% |
 
-Squirrel before the sentence cap: 13.6 mean, 33% over 15 words. The cap moved it
-to 9.9 / 0% in isolation; adding four further rules in the same release diluted
-it back to 12.5 / 25%, and promoting the cap to the headline rule is the current
-state. **That last figure needs a clean re-run at higher n** — the confirming run
-returned the pre-promotion numbers.
+attention-span is absent: its style body is not on this machine, and mixing a
+single-generation figure into an n=30 table would misreport both.
+
+**The sentence cap holds.** Squirrel before it: 13.6 mean, 33% over 15 words. A
+one-generation confirming run read 12.5 / 25% and was published as unverified; at
+n=30 the real figure is **9.4 / 21%**, so that 12.5 was noise. Against no style,
+18.9 → 9.4 mean and 48% → 21% long.
+
+**Squirrel Savage does not do its job.** It is the *longest* styled arm and loses
+to core Squirrel on every metric, including the density ones it exists for.
+Open bug, not a finding about density.
 
 Older figures, before the sentence metrics existed:
 
