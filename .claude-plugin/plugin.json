@@ -1,6 +1,6 @@
 {
   "name": "squirrel",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "Rewrite anything so a distracted reader actually finishes it \u2014 bottom line first, no preamble, no walls of text, nothing important dropped. Skill + slash command + five output styles, with deterministic benchmarks.",
   "author": {
     "name": "Alex Smedile"

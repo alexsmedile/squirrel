@@ -9,7 +9,7 @@
 Bottom line first. No preamble, no walls of text — and nothing important dropped
 on the way to short.
 
-[![version](https://img.shields.io/badge/version-3.1.0-8B5E34)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-3.2.0-8B5E34)](CHANGELOG.md)
 [![license](https://img.shields.io/badge/license-MIT-8B5E34)](LICENSE)
 [![Agent Plugins](https://img.shields.io/badge/Agent_Plugins-1.0.0-8B5E34)](https://agent-plugins.org)
 [![runtimes](https://img.shields.io/badge/Claude_Code_·_Codex_·_Antigravity-8B5E34)](#install)

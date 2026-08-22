@@ -2,6 +2,32 @@
 
 ## [Unreleased]
 
+## [3.2.0] — 2026-08-22
+
+Includes the 3.1.0 version bump, which was never tagged or released; its
+changes are listed here.
+
+### Fixed
+
+- **Squirrel Savage was the loosest style, not the densest.** It measured 1449
+  chars, 12.5 mean sentence and a 21.3 prose wall — beaten by core Squirrel on
+  every metric it exists to win. Two independent causes. Its brevity-off table
+  listed "explain", "why" and "walk me through", which name the shape of an
+  answer rather than its length and are precisely the questions Savage is for;
+  one reply reached 3873 chars against core Squirrel's 1588 on the same prompt.
+  Only an explicit ask for depth now disengages it. Separately its sentence cap
+  did not bind: Savage said *under 10 words* and delivered 11.5 while core said
+  *under 15* and delivered 9.3, because in core the cap is the headline rule with
+  an example under it and in Savage it sat inside a later section. Same
+  promotion applied. Savage is now the densest arm: **846** chars, **8.6** mean
+  sentence, **12%** over fifteen, **13.2** prose wall
+- **The published shape numbers could not be reproduced.** `adapters.py` lived in
+  a scratchpad that was wiped, and no shape generator had ever been written, so
+  the headline table rested on an ad-hoc run. `benchmarks/adapters.py` and
+  `benchmarks/gen_shape.py` are now in the repo, and every shape figure was
+  re-derived at n=30 (10 questions x 3 generations) rather than one generation
+- Untrack `__pycache__` and add it to `.gitignore`
+
 ### Changed
 
 - **Anticipation is off by default.** It was written "3-5 questions" first with
@@ -24,8 +50,9 @@
   every metric in the suite scored it as clean. Reported by a reader, not caught
   by the benchmarks. All five styles now cap sentences (15 words; 10 for Savage)
   with the split heuristic: two clauses joined by "and", "but", "which" or "so
-  that" are two sentences. Core Squirrel 13.6 → **9.9** mean words per sentence,
-  33% → **0%** over 15 words, now shorter-sentenced than caveman's 10.1
+  that" are two sentences. Core Squirrel 18.9 → **9.4** mean words per sentence
+  against no style, and 48% → **21%** over 15 words, measured at n=30. An earlier
+  single-generation run read 9.9 / 0% and then 12.5 / 25%; both were noise
 - `benchmarks/shape.py` gains `mean_sentence_words` and `long_sentence_pct`, the
   axis that was missing. Its sentence parser filters per line rather than per
   block, since a bold lead-in above a prose line is one block and inflated the
