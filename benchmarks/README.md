@@ -162,8 +162,8 @@ reproducible with `gen_shape.py`:
 |---|---|---|---|---|---|---|
 | no style | 1814 | 67.7 | 0% | 41.4 | 18.9 | 48% |
 | caveman | 767 | 50.0 | 13% | 17.2 | **6.9** | **3%** |
-| **Squirrel** | 997 | **0** | **100%** | **15.2** | 9.4 | 21% |
-| Squirrel Savage | 1449 | 0 | 100% | 21.3 | 12.5 | 29% |
+| **Squirrel** | 997 | **0** | **100%** | 15.2 | 9.4 | 21% |
+| Squirrel Savage | **846** | **0** | **100%** | **13.2** | 8.6 | 12% |
 
 attention-span is absent: its style body is not on this machine, and mixing a
 single-generation figure into an n=30 table would misreport both.
@@ -173,8 +173,33 @@ one-generation confirming run read 12.5 / 25% and was published as unverified; a
 n=30 the real figure is **9.4 / 21%**, so that 12.5 was noise. Against no style,
 18.9 → 9.4 mean and 48% → 21% long.
 
-**Squirrel Savage does not do its job.** It is the *longest* styled arm and loses
-to core Squirrel on every metric, including the density ones it exists for.
+### Squirrel Savage — two faults the run caught
+
+Savage first measured at 1449 chars, 12.5 mean sentence, 21.3 wall: the *longest*
+styled arm, beaten by core Squirrel on every metric it exists to win. Two separate
+causes, and the second is the more useful finding.
+
+**Its brevity-off table was too wide.** "Explain", "why" and "walk me through"
+turned compression off. Those name the shape of an answer, not its length, and
+they are the questions Savage exists for — one reply reached 3873 chars against
+core Squirrel's 1588 on the same prompt. Only an explicit ask ("in detail", "long
+version") now disengages it.
+
+**Its sentence cap did not bind.** Savage said *under 10 words* and delivered
+11.5; core said *under 15* and delivered 9.3. The looser rule produced the tighter
+text, because in core the cap is the headline rule with a before/after example
+under it, while in Savage it sat inside a later section. Same promotion, applied.
+
+| | before | after |
+|---|---|---|
+| chars | 1449 | **846** |
+| mean sentence | 12.5 | **8.6** |
+| >15 words | 29% | **12%** |
+| prose wall | 21.3 | **13.2** |
+
+Savage is now the densest arm here, which is the whole point of it. **Where a rule
+sits on the page changes whether it binds** — that is the transferable part, and it
+has now been measured twice.
 Open bug, not a finding about density.
 
 Older figures, before the sentence metrics existed:

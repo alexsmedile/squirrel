@@ -182,13 +182,19 @@ Each falls back to a plain answer when the turn is not its kind of turn — Brie
 does not manufacture a verdict for a how-to question, Learn does not teach a
 lookup.
 
-| style | chars | words to point | answer first | prose wall |
-|---|---|---|---|---|
-| Squirrel | 1067 | 0 | 100% | **12.3** |
-| Squirrel Savage | 1062 | 0 | 100% | 17.0 |
-| Squirrel Brief | 1220 | 0 | 100% | 24.8 |
-| Squirrel Run | 1011 | 0 | 100% | 30.2 |
-| Squirrel Learn | 1355 | 15.3 | 83% | 30.0 |
+| style | chars | words to point | answer first | prose wall | n |
+|---|---|---|---|---|---|
+| Squirrel | 997 | 0 | 100% | 15.2 | 30 |
+| Squirrel Savage | **846** | 0 | 100% | **13.2** | 30 |
+| Squirrel Brief | 1220 | 0 | 100% | 24.8 | 4 |
+| Squirrel Run | 1011 | 0 | 100% | 30.2 | 4 |
+| Squirrel Learn | 1355 | 15.3 | 83% | 30.0 | 4 |
+
+Savage measured worse than core Squirrel on every row until v3.2.0 — its
+brevity-off table fired on "why" and "explain", and its sentence cap sat too low
+on the page to bind. Both fixed; the workings are in
+[`benchmarks/`](benchmarks/). The bottom three rows are older single-generation
+runs and have not been re-measured at n=30.
 
 ### The skill diagnoses, or you name the mode
 
