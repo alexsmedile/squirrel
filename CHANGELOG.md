@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### Added
+
+- DENSE mode for high-density human review of ideas, plans and solutions:
+  recommendation-first decision briefs, grouped evidence, trade-offs, risks,
+  next actions, and diagrams where relationships benefit from a visual.
+- On-demand communication-density reference covering pyramid structure, SCQA,
+  one-pagers, narrative memos, assertion-evidence slides, progressive disclosure,
+  metric precision and source-grounded visual review.
+- Command aliases `dense`, `density`, and `densify`; skill/package version 3.3.0.
+
 ## [3.2.0] — 2026-08-22
 
 Includes the 3.1.0 version bump, which was never tagged or released; its

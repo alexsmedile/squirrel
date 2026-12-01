@@ -85,6 +85,18 @@ Each mode is a **contract**, not a vibe. Contract conflicts with "never drop a w
 
 ---
 
+## DENSE — High-Density Human Review
+
+**Fixes:** an idea, plan or solution takes too long to evaluate, or brevity hides
+its reasoning. Explicit mode; also accepts `density` and `densify`.
+
+Read `density.md` for the decision-brief contract, format selection, diagram
+rules and worked example. DENSE selects review depth; BLUF owns the opening and
+SHOW selects useful visuals. Connected reasoning overrides NCNW's short-sentence
+targets. Fact and scope preservation always wins. ALL does not activate DENSE.
+
+---
+
 ## ASK — Answer What They Ask Next
 
 **Fixes:** the reply is correct and complete, and still costs a round-trip because

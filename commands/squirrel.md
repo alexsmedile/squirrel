@@ -11,9 +11,10 @@ Apply the `squirrel` skill to whatever the user passed.
 ## Parsing $ARGUMENTS
 
 **First token may be a mode.** If it matches one of `bluf`, `sttd`, `ncnw`,
-`nc;nw`, `tswm`, `ts;wm`, `nddr`, `nd;dr`, `show`, `ask`, `all` (case-insensitive), treat it as
-a mode override and the rest as the source. Otherwise the whole argument is the
-source and you auto-diagnose.
+`nc;nw`, `tswm`, `ts;wm`, `nddr`, `nd;dr`, `show`, `dense`, `density`, `densify`, `ask`, `all` (case-insensitive), treat it as
+a mode override. Consume consecutive recognized mode tokens (e.g. `dense show`)
+before resolving the remaining source. `density` and `densify` alias DENSE.
+Otherwise the whole argument is the source and you auto-diagnose.
 
 **The rest resolves as:**
 

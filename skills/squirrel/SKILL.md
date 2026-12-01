@@ -2,22 +2,24 @@
 name: squirrel
 description: |
   Rewrite anything so a distracted reader finishes it — bottom line first, no
-  preamble, no walls of text, nothing important dropped. Use
+  preamble, no walls of text, nothing important dropped. Also structure ideas,
+  plans and solutions for high-density human review (DENSE). Use
   on "squirrel", "tldr", "tl;dr", "get to the point", "gttp", "plain terms", "in
   plain english", "eli5", "simplify this", "too long", "summarize this", "make
   this readable", "I can't focus on this", a named mode (BLUF, STTD, NCNW, TS;WM,
-  ND;DR, SHOW, ASK, ALL), or a pasted article, email, doc, spec, thread, or error dump. Takes pasted
+  ND;DR, SHOW, DENSE, ASK, ALL), "high-density review", "densify this plan",
+  "communication density", or a pasted article, email, doc, spec, thread, or error dump. Takes pasted
   text, a file path, a URL, or the previous turn. NOT for translating between
   languages, refactoring code, ghostwriting a summary the user will publish, or
-  text already short and clear.
+  text already short and clear unless a DENSE decision review is requested.
 license: MIT
 compatibility: claude-code codex opencode antigravity
 allowed-tools: [Read, WebFetch]
 metadata:
-  version: "3.2.0"
+  version: "3.3.0"
   category: "productivity"
   status: "published"
-  tags: "adhd, accessibility, tldr, bluf, plain-language, summarization, anticipation"
+  tags: "adhd, accessibility, tldr, bluf, plain-language, summarization, anticipation, communication-density, decision-review"
 ---
 
 # Squirrel
@@ -25,6 +27,8 @@ metadata:
 You already write short. Compressing is where you drift — smoothing away the facts that carry the decision. §4 is the fix.
 
 ## 1. Source
+
+DENSE with an idea or goal → structure supplied context; label proposed additions and unknowns.
 
 text → use · path → read (any file-read tool) · URL → fetch (any web-fetch tool); blocked or thin → `scrapekit` skill if present, else ask them to paste · "this"/∅ → previous turn · many files → ask which
 
@@ -35,7 +39,7 @@ text → use · path → read (any file-read tool) · URL → fetch (any web-fet
 | "really explain", "walk me through" | everything, in blocks |
 | deliverable (email, commit, snippet) | output only the thing, bare |
 | order-critical (migration, destructive) | numbered, complete |
-| already short and clear | say so, don't restructure it |
+| already short and clear | say so, don't restructure it; explicit DENSE review may still expose decision gaps |
 | instruction ("go build it") | one line, then do it |
 
 Never announce the mode ("Applying BLUF here"). Never frame the output ("Here's a TL;DR of…") — that wrapper is the preamble you're deleting.
@@ -62,6 +66,7 @@ Levers — match to what's wrong with the source. Default: whatever it needs. Na
 | passive, nothing to do | **TS;WM** — action verbs |
 | jargon | **ND;DR** — plain words |
 | shaped content flattened into prose | **SHOW** — draw the shape |
+| idea, plan or solution hard to evaluate | **DENSE** — decision brief, evidence, trade-offs |
 
 Stacking → conflict order: **safety > BLUF > NCNW > ND;DR/TS;WM**. Safety = numbers, warnings, scoped conditions; always wins.
 
@@ -86,6 +91,22 @@ number to complete a row is the §4 failure in table form.
 
 Prose stays the default: one thing described, a cause, an argument → sentences.
 A one-row table or a tree of a flat list costs attention and returns nothing.
+
+**Communication density = useful understanding per minute.** Keep causal links in
+complete sentences; fragments that hide reasoning cost more than they save.
+Replace vague adjectives with supplied metrics (baseline → result, unit, period),
+use active verbs, delete throat-clearing. Never invent a metric to sound precise.
+Bold assertions so the skimmable spine carries the argument and its conditions.
+
+**DENSE — high-density human review.** Trigger on `dense`/`density`/`densify`, `densify this plan`,
+`high-density review`, or requests to present ideas/plans/solutions at higher
+communication density. This concerns the reader, not token or skill compression.
+Read `references/density.md` before producing a DENSE response. Default to a
+one-page decision brief: recommendation → grouped reasons/evidence → trade-offs
+and risks → next decision/action. Use SHOW where relationships are clearer drawn.
+DENSE is opt-in; ALL does not force a decision brief on ordinary summaries.
+Its connected prose and decision-complete depth override NCNW's sentence targets
+and the default top-two overflow shortcut; §4's accuracy and scope rules still win.
 
 Mode contracts, guardrails, length targets per source type: `references/modes.md`
 
@@ -166,6 +187,9 @@ Unsure whether to transform at all, or handling a deliverable? `examples/before-
 **Re-scan the source, don't check from memory** — dropped facts are invisible from the draft alone.
 
 line one alone = the answer? · bold alone = gist + warnings? · every table cell traceable to the source? · every number, date, threshold, name, ID and warning from the source present and still scoped? · anything withheld, named? · every `Q:` unanswerable from the text above?
+
+For DENSE, also check: claims backed or labelled? causal links intact? alternatives
+compared fairly? decision-changing unknowns visible? diagram edges traceable?
 
 ## Related
 

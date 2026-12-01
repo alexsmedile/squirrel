@@ -9,7 +9,7 @@
 Bottom line first. No preamble, no walls of text — and nothing important dropped
 on the way to short.
 
-[![version](https://img.shields.io/badge/version-3.2.0-8B5E34)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-3.3.0-8B5E34)](CHANGELOG.md)
 [![license](https://img.shields.io/badge/license-MIT-8B5E34)](LICENSE)
 [![Agent Plugins](https://img.shields.io/badge/Agent_Plugins-1.0.0-8B5E34)](https://agent-plugins.org)
 [![runtimes](https://img.shields.io/badge/Claude_Code_·_Codex_·_Antigravity-8B5E34)](#install)
@@ -206,6 +206,7 @@ runs and have not been re-measured at n=30.
 | **TS;WM** | Passive, nothing to do | Action verbs, concrete steps |
 | **ND;DR** | Jargon, nested clauses | Plain words, one idea per sentence |
 | **SHOW** | A shape flattened into prose | Table, tree, bars, checklist |
+| **DENSE** | Ideas, plans or solutions hard to evaluate | Decision brief, evidence, trade-offs, diagrams |
 | **ASK** | The obvious next question unanswered | Up to 3 follow-ups, answered |
 | **ALL** | Default | Every lever the source actually needs |
 
@@ -213,6 +214,19 @@ runs and have not been re-measured at n=30.
 /squirrel bluf <paste>      # force verdict-first
 /squirrel show <paste>      # force the table
 ```
+
+### Review a plan at higher density
+
+`/squirrel dense <plan, file, or previous turn>` produces a one-page decision
+brief: recommendation, grouped reasons and evidence, trade-offs, risks, and the
+next decision. Use `/squirrel dense show <plan>` to emphasize useful diagrams.
+Natural requests such as “densify this plan” or “high-density review” also work.
+
+Density means useful understanding per minute. Complete reasoning stays intact;
+missing evidence stays visible. Formats include an executive brief, a narrative
+memo, an RFC with appendices, or assertion-evidence slides when requested.
+Diagrams and comparison tables replace explanations where they help. DENSE is
+opt-in; ordinary summaries and the five output styles keep their existing roles.
 
 ---
 
